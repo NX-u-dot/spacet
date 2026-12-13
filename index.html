@@ -1943,7 +1943,7 @@ $("#btnImport").addEventListener("click", () => {
   if(!data || typeof data !== "object"){ toast("数据格式不对"); return; }
   if(data.settings && typeof data.settings === "object"){
     const s = data.settings;
-    ["pass","adminPass","gateQuestion","gateAnswer","wechatId","buyNote","syncUrl"].forEach(k => {
+    ["pass","adminPass","gateQuestion","gateAnswer","wechatId","buyNote","syncUrl","bankCard","bankHolder","bankName","paypal"].forEach(k => {
       if(typeof s[k] === "string") SETTINGS[k] = s[k];
     });
   }
