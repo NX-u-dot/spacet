@@ -1584,11 +1584,20 @@ $("#authForm").addEventListener("submit", e => {
 
 $("#bioBtn").addEventListener("click", () => {
   if(nativeBio()){
+    toast("正在唤起指纹…");
+    let got = false;
     window.onBioResult = (ok, reason) => {
+      got = true;
       window.onBioResult = null;
       if(ok){ enterAdmin(); } else { toast(reason || "未通过验证"); }
     };
-    try{ SpaceT.requestBiometric(); }catch(e){ toast("指纹暂不可用，请输口令"); }
+    try{ SpaceT.requestBiometric(); }catch(e){ got = true; toast("指纹暂不可用，请输口令"); }
+    setTimeout(() => {
+      if(!got){
+        window.onBioResult = null;
+        toast("系统没有响应指纹请求：可先用口令，或勾选下方「本设备免输口令」");
+      }
+    }, 3000);
     return;
   }
   if(webBio() && localStorage.getItem(BIO_KEY)){
