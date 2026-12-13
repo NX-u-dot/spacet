@@ -888,7 +888,10 @@ const SQL_TEXT = [
   ");",
   "alter table messages enable row level security;",
   'create policy "m_read" on messages for select using (true);',
-  'create policy "m_write" on messages for insert with check (true);'
+  'create policy "m_write" on messages for insert with check (true);',
+  "grant usage on schema public to anon;",
+  "grant select, insert on public.messages to anon;",
+  "grant usage, select on all sequences in schema public to anon;"
 ].join("\n");
 
 /* ═════════ 口令门（口令 → 验证问题 → 起名字） ═════════ */
@@ -1633,8 +1636,16 @@ $("#testSync").addEventListener("click", async () => {
     });
     if(r.ok){
       el.textContent = "连接成功 ✓ 地址：" + u + " · 公钥：" + mask;
-    } else if(r.status === 401){
-      el.textContent = "公钥不对（401）：请到 Project Settings → API 复制 anon public 那一整串（eyJ 开头，通常 200 位以上），粘贴时不要带空格、引号或中文标签。当前读到：" + mask;
+    } else if(r.status === 401 || r.status === 403){
+      let body = "";
+      try{ body = await r.text(); }catch(e2){}
+      if(body.indexOf("42501") >= 0){
+        el.textContent = "连上了，但表没开权限（42501）：去 SQL Editor 执行 grant usage on schema public to anon; grant select, insert on public.messages to anon; grant usage, select on all sequences in schema public to anon;";
+      } else if(r.status === 403){
+        el.textContent = "连上了但被策略拒绝（403）：检查 messages 表的 RLS 策略是否执行成功";
+      } else {
+        el.textContent = "公钥不对（401）：请到 Project Settings → API 复制 anon public 或 publishable 那串，粘贴时不要带空格、引号或中文标签。当前读到：" + mask;
+      }
     } else if(r.status === 404){
       el.textContent = "连上了，但 messages 表不存在：先在 SQL Editor 里执行建表语句";
     } else if(r.status === 403){
