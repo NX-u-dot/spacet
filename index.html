@@ -44,6 +44,9 @@
     font-size:14px; cursor:pointer; letter-spacing:.05em;
   }
   .g-err{ font-size:12px; color:var(--fg); height:18px; margin-top:8px; }
+  .gate-q{ font-size:13.5px; color:var(--fg2); margin-bottom:10px; line-height:1.6; }
+  .gate-hint{ font-size:11.5px; color:var(--fg3); margin-top:22px; letter-spacing:.04em; }
+  .gate-hint a{ color:var(--fg2); text-decoration:underline; cursor:pointer; }
   .shake{ animation:shake .35s; }
   @keyframes shake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
 
@@ -54,7 +57,7 @@
   }
   .tb-inner{ display:flex; align-items:center; justify-content:space-between; height:60px; }
   .brand{ font-size:20px; font-weight:700; letter-spacing:-.02em; background:none; border:none; cursor:pointer; }
-  .tb-links{ display:flex; align-items:center; gap:24px; }
+  .tb-links{ display:flex; align-items:center; gap:22px; }
   .tb-links a{ color:var(--fg2); text-decoration:none; font-size:13.5px; cursor:pointer; }
   .tb-links a:hover{ color:var(--fg); }
 
@@ -75,43 +78,61 @@
   .r-title{ font-size:16.5px; font-weight:600; }
   .r-meta{ font-size:12px; color:var(--fg3); margin-left:14px; }
   .r-price{ font-size:13.5px; color:var(--fg2); flex:none; }
+  .tagchip{
+    display:inline-block; font-size:11px; color:var(--fg2);
+    border:1px solid var(--line); border-radius:2px;
+    padding:0 7px; margin-left:8px; vertical-align:2px;
+    font-weight:400; letter-spacing:.03em; white-space:nowrap;
+  }
+  .pinchip{ border-color:var(--fg); color:var(--fg); }
 
   /* ── 内容页 ── */
   .back{ background:none; border:none; cursor:pointer; color:var(--fg2); font-size:13.5px; padding:4px 0; margin:24px 0 18px; }
   .back:hover{ color:var(--fg); }
   .art-head{ border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:28px; }
-  .art-head h2{ font-size:clamp(22px,3.4vw,28px); font-weight:700; letter-spacing:-.01em; }
-  .art-meta{ font-size:12px; color:var(--fg3); margin-top:6px; }
+  .art-head h2{ font-size:clamp(22px,3.4vw,28px); font-weight:700; letter-spacing:-.01em; display:inline; }
+  .art-meta{ font-size:12px; color:var(--fg3); margin-top:8px; }
 
   .protected{ user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
   .art-body{ max-width:40em; padding-bottom:24px; }
   .art-body p{ font-size:15.5px; line-height:2; margin-bottom:1.5em; color:#222; }
+
+  .video-embed{ margin:0 0 26px; }
+  .video-embed iframe{ width:100%; aspect-ratio:16/9; border:1px solid var(--line); display:block; }
+  video.video-native{ width:100%; max-height:70vh; background:#000; border:1px solid var(--line); display:block; margin-bottom:26px; }
+  .video-link{
+    display:inline-block; margin-bottom:26px; font-size:14px;
+    color:var(--fg); border:1px solid var(--fg); padding:8px 18px;
+    text-decoration:none;
+  }
 
   .work-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; padding-bottom:28px; }
   .work-img{
     position:relative; aspect-ratio:4/3; overflow:hidden;
     border:1px solid var(--line);
     background-size:cover; background-position:center;
+    cursor:zoom-in;
   }
-  .wm{ position:absolute; inset:0; overflow:hidden; }
-  .wm span{
-    position:absolute; transform:translate(-50%,-50%) rotate(-24deg);
-    font-size:12px; color:rgba(0,0,0,.22); letter-spacing:.18em; white-space:nowrap;
+
+  /* 全屏看大图 */
+  .lightbox{
+    position:fixed; inset:0; z-index:150; background:rgba(0,0,0,.94);
+    display:grid; place-items:center; cursor:zoom-out;
   }
+  .lightbox .lb-img{ width:100%; height:100%; background-repeat:no-repeat; background-position:center; background-size:contain; }
 
   /* ── 留言 ── */
   .comments{ border-top:1px solid var(--line); margin-top:12px; padding:22px 0 120px; max-width:40em; }
-  .comments h3{ font-size:13.5px; font-weight:600; margin-bottom:12px; }
+  .comments h3{ font-size:13.5px; font-weight:600; margin-bottom:6px; }
+  .cmt-sub{ font-size:11.5px; color:var(--fg3); margin-bottom:12px; }
   .cmt{ padding:9px 0; border-bottom:1px solid var(--line); font-size:13.5px; }
   .cmt .c-name{ font-weight:600; margin-right:8px; }
   .cmt .c-date{ color:var(--fg3); font-size:11.5px; margin-left:8px; }
   .cmt .c-text{ color:#333; margin-top:1px; }
   .cmt-form{ display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
   .cmt-form input{
-    border:1px solid var(--line); border-radius:0; padding:8px 10px; font-size:13px;
+    border:1px solid var(--line); border-radius:0; padding:8px 10px; font-size:13px; flex:1; min-width:180px;
   }
-  .cmt-form input.name{ width:110px; }
-  .cmt-form input.text{ flex:1; min-width:180px; }
   .cmt-form button{
     background:var(--fg); color:#fff; border:none; padding:8px 18px; font-size:13px; cursor:pointer;
   }
@@ -140,6 +161,7 @@
     position:fixed; inset:0; z-index:80; background:rgba(0,0,0,.45);
     display:grid; place-items:center; padding:20px;
   }
+  #authModal{ z-index:120; }
   .mbox{
     width:min(480px,94vw); max-height:90vh; overflow-y:auto;
     background:#fff; border:1px solid var(--fg); padding:28px;
@@ -172,13 +194,20 @@
   .wechat-line button{ background:none; border:none; font-size:12.5px; color:var(--fg2); text-decoration:underline; cursor:pointer; }
   .buy-note{ font-size:11.5px; color:var(--fg3); white-space:pre-line; }
 
+  /* 打卡 */
+  .ck-total{ font-size:13.5px; margin-bottom:6px; }
+  .ck-total strong{ font-size:22px; }
+  .ck-list{ max-height:220px; overflow-y:auto; border-top:1px solid var(--line); margin-top:10px; }
+  .ck-item{ display:flex; justify-content:space-between; font-size:12.5px; color:var(--fg2); padding:6px 0; border-bottom:1px solid var(--line); }
+  .ck-note{ font-size:11px; color:var(--fg3); margin-top:10px; }
+
   /* ── 管理 ── */
   .adm-title{ font-size:22px; font-weight:700; margin:6px 0 20px; }
   .adm-sec{ border:1px solid var(--line); padding:20px; margin-bottom:16px; }
   .adm-sec h4{ font-size:13px; font-weight:700; margin-bottom:14px; letter-spacing:.04em; }
   .field{ margin-bottom:12px; }
   .field label{ display:block; font-size:12px; color:var(--fg3); margin-bottom:5px; }
-  .field input[type="text"], .field input[type="number"], .field input[type="password"], .field textarea, .field select{
+  .field input[type="text"], .field input[type="number"], .field input[type="password"], .field input[type="datetime-local"], .field textarea, .field select{
     width:100%; border:1px solid var(--line); border-radius:0;
     padding:8px 10px; background:#fff;
   }
@@ -186,7 +215,8 @@
   .field textarea{ resize:vertical; }
   .field input[type="file"]{ font-size:12px; color:var(--fg2); }
   .adm-row{ display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
-  .adm-row .field{ flex:1; min-width:160px; margin-bottom:0; }
+  .adm-row .field{ flex:1; min-width:120px; margin-bottom:0; }
+  .check-line{ display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; }
   .qr-mini{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:14px; }
   .qm{ width:120px; font-size:11.5px; color:var(--fg3); text-align:center; }
   .qm-box{
@@ -225,11 +255,16 @@
     font-size:10px; line-height:1; cursor:pointer;
   }
 
+  /* 日记 */
+  .diary-item{ border-top:1px solid var(--line); padding:10px 0; font-size:13.5px; }
+  .diary-item .d-time{ font-size:11.5px; color:var(--fg3); margin-bottom:2px; display:flex; justify-content:space-between; }
+  .diary-item .d-time button{ background:none; border:none; color:var(--fg3); font-size:11px; text-decoration:underline; cursor:pointer; }
+
   /* ── toast ── */
   .toast{
     position:fixed; left:50%; bottom:30px; transform:translateX(-50%) translateY(6px);
     background:var(--fg); color:#fff; padding:9px 22px; font-size:12.5px;
-    z-index:120; opacity:0; pointer-events:none; transition:opacity .22s, transform .22s;
+    z-index:160; opacity:0; pointer-events:none; transition:opacity .22s, transform .22s;
   }
   .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 
@@ -243,7 +278,7 @@
 
   @media (max-width: 640px){
     .wrap{ padding:0 16px; }
-    .tb-links{ gap:16px; }
+    .tb-links{ gap:14px; }
     .r-meta{ display:block; margin:2px 0 0; }
     .work-grid{ grid-template-columns:1fr; }
   }
@@ -251,15 +286,36 @@
 </head>
 <body>
 
-<!-- 口令门 -->
+<!-- 口令门（三步：口令 → 验证问题（可选）→ 起名字） -->
 <div class="gate" id="gate">
   <div class="gate-inner" id="gateInner">
     <div class="g-logo">spaceT</div>
-    <form class="g-form" id="gateForm">
-      <input type="password" id="gateInput" placeholder="口令" autocomplete="off" aria-label="访问口令">
-      <button type="submit">进入</button>
-    </form>
+
+    <div id="gateStepPass">
+      <form class="g-form" id="gateForm">
+        <input type="password" id="gateInput" placeholder="口令" autocomplete="off" aria-label="访问口令">
+        <button type="submit">进入</button>
+      </form>
+    </div>
+
+    <div id="gateStepQ" hidden>
+      <p class="gate-q" id="gateQLabel"></p>
+      <form class="g-form" id="gateQForm">
+        <input type="text" id="gateQInput" placeholder="回答" autocomplete="off" aria-label="验证问题">
+        <button type="submit">验证</button>
+      </form>
+    </div>
+
+    <div id="gateStepName" hidden>
+      <p class="gate-q">留下你的名字（一部手机只用一个名字，留言和打卡都会用它）</p>
+      <form class="g-form" id="gateNameForm">
+        <input type="text" id="gateNameInput" placeholder="你的名字" maxlength="12" autocomplete="off" aria-label="名字">
+        <button type="submit">进入</button>
+      </form>
+    </div>
+
     <div class="g-err" id="gateErr"></div>
+    <div class="gate-hint">演示口令：space2026 · <a id="gateAdminLink">管理员入口</a></div>
   </div>
 </div>
 
@@ -270,6 +326,7 @@
     <nav class="tb-links">
       <a href="javascript:void(0)" data-filter="article">文章</a>
       <a href="javascript:void(0)" data-filter="work">作品</a>
+      <a href="javascript:void(0)" id="navCheckin">打卡</a>
       <a href="javascript:void(0)" id="navAdmin">管理</a>
     </nav>
   </div>
@@ -289,17 +346,17 @@
   <section id="view-entry" hidden>
     <button class="back" id="backBtn">←</button>
     <div class="art-head">
-      <h2 id="artTitle"></h2>
+      <h2 id="artTitle"></h2><span id="artTags"></span>
       <div class="art-meta" id="artMeta"></div>
     </div>
     <div id="artContent"></div>
 
     <div class="comments">
       <h3 id="cmtTitle">留言</h3>
+      <p class="cmt-sub" id="cmtSub"></p>
       <div id="cmtList"></div>
       <form class="cmt-form" id="cmtForm">
-        <input type="text" class="name" id="cmtName" placeholder="名字" maxlength="12">
-        <input type="text" class="text" id="cmtText" placeholder="留言" maxlength="200">
+        <input type="text" id="cmtText" placeholder="说点什么" maxlength="200">
         <button type="submit">发送</button>
       </form>
     </div>
@@ -311,8 +368,8 @@
     <h2 class="adm-title">管理</h2>
 
     <div class="adm-sec">
-      <h4>口令</h4>
-      <div class="adm-row">
+      <h4>口令与验证</h4>
+      <div class="adm-row" style="margin-bottom:12px">
         <div class="field">
           <label>访问口令</label>
           <input type="text" id="admPass">
@@ -321,9 +378,19 @@
           <label>管理员口令</label>
           <input type="text" id="admAdminPass">
         </div>
-        <button class="btn-line" id="savePassBtn">保存</button>
       </div>
-      <div class="adm-row" style="margin-top:12px">
+      <div class="adm-row" style="margin-bottom:12px">
+        <div class="field">
+          <label>访客验证问题（留空则不提问）</label>
+          <input type="text" id="admGateQ" placeholder="例如：我的生日是几月？">
+        </div>
+        <div class="field">
+          <label>标准答案</label>
+          <input type="text" id="admGateA">
+        </div>
+      </div>
+      <div class="adm-row">
+        <button class="btn-line" id="savePassBtn">保存</button>
         <button class="btn-line" id="bindBioBtn" style="display:none">绑定指纹 / 面容快捷解锁</button>
         <button class="btn-line" id="clearTrustBtn">清除本机快捷进入</button>
       </div>
@@ -363,6 +430,15 @@
     </div>
 
     <div class="adm-sec">
+      <h4>日记（只存在本机，不会发布）</h4>
+      <div class="field">
+        <textarea id="diaryText" rows="3" placeholder="今天……"></textarea>
+      </div>
+      <button class="btn-line" id="diarySave">存下来</button>
+      <div id="diaryList" style="margin-top:14px"></div>
+    </div>
+
+    <div class="adm-sec">
       <h4>数据</h4>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
         <button class="btn-line" id="btnExport">导出</button>
@@ -382,7 +458,7 @@
       </div>
       <div class="field">
         <label>发布令牌（token，只保存在本设备，不会公开）</label>
-        <input type="password" id="ghToken" placeholder="github_pat_…" autocomplete="off">
+        <input type="password" id="ghToken" placeholder="ghp_…" autocomplete="off">
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <button class="btn-line" id="saveGh">保存</button>
@@ -408,6 +484,9 @@
     <button class="btn" id="buyBtn">购买下载</button>
   </div>
 </div>
+
+<!-- 全屏看图 -->
+<div class="lightbox" id="lightbox" hidden><div class="lb-img" id="lbImg"></div></div>
 
 <!-- 购买弹窗 -->
 <div class="modal" id="buyModal" hidden role="dialog" aria-modal="true" aria-label="购买">
@@ -456,6 +535,18 @@
   </div>
 </div>
 
+<!-- 打卡 -->
+<div class="modal" id="checkinModal" hidden role="dialog" aria-modal="true" aria-label="打卡">
+  <div class="mbox" style="width:min(360px,94vw)">
+    <button class="close-x" id="checkinClose" aria-label="关闭">✕</button>
+    <h3>打卡</h3>
+    <p class="m-sub" id="ckSub"></p>
+    <div class="ck-total" id="ckTotal"></div>
+    <div class="ck-list" id="ckList"></div>
+    <p class="ck-note">打卡只记录在本设备</p>
+  </div>
+</div>
+
 <!-- 编辑弹窗 -->
 <div class="modal" id="editModal" hidden role="dialog" aria-modal="true" aria-label="编辑内容">
   <div class="mbox">
@@ -478,9 +569,26 @@
         <input type="text" id="fTags">
       </div>
       <div class="field">
-        <label>价格（元）</label>
-        <input type="number" id="fPrice" min="0" step="1">
+        <label>价格（元，留空 = 不标价）</label>
+        <input type="number" id="fPrice" min="0" step="1" placeholder="不填就不标价">
       </div>
+    </div>
+    <div class="adm-row" style="margin-bottom:12px">
+      <div class="field">
+        <label>发布时间</label>
+        <input type="datetime-local" id="fWhen">
+      </div>
+      <div class="field">
+        <label>城市</label>
+        <input type="text" id="fCity" placeholder="例如：北京">
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:12px">
+      <label class="check-line"><input type="checkbox" id="fPin"> 置顶这条</label>
+    </div>
+    <div class="field">
+      <label>视频链接（可选：B站视频链接，或 .mp4 地址）</label>
+      <input type="text" id="fVideo" placeholder="例如：https://www.bilibili.com/video/BV…">
     </div>
     <div class="field" id="fBodyWrap">
       <label>正文（空行分段）</label>
@@ -492,7 +600,7 @@
       <div class="edit-imgs" id="fImgsPreview"></div>
     </div>
     <div class="field">
-      <label>文件说明</label>
+      <label>文件说明（购买后你发给买家的是什么）</label>
       <input type="text" id="fNote">
     </div>
     <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px">
@@ -533,7 +641,7 @@ function toast(msg){
   t.hidden = false;
   requestAnimationFrame(() => t.classList.add("show"));
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.hidden = true, 300); }, 1700);
+  toastTimer = setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.hidden = true, 300); }, 1800);
 }
 
 /* 示例作品图（黑白） */
@@ -548,6 +656,8 @@ const W5 = svgURL(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480"
 let SETTINGS = {
   pass: "space2026",
   adminPass: "admin2026",
+  gateQuestion: "",
+  gateAnswer: "",
   wechatId: "spacet-demo",
   wechatQR: null,
   alipayQR: null,
@@ -555,13 +665,13 @@ let SETTINGS = {
 };
 
 let ENTRIES = [
-  { id:"e1", kind:"article", title:"论一件衣服的耐心", date:"2026.11.20", tags:["随笔"], price:6, downloadNote:"文档 · 4 页",
+  { id:"e1", kind:"article", title:"论一件衣服的耐心", date:"2026.11.20", datetime:"2026-11-20 22:40", city:"北京", tags:["随笔"], price:6, downloadNote:"文档 · 4 页", pinned:false,
     body:"一件衣服从布料到合身，中间隔着几十个小时的安静。\n裁的时候不能急，剪刀一走偏，布就记住这个错误了。缝的时候不能停，针脚一断，气就散了。熨的时候手要稳，蒸汽升起来的那一下，布料的脾气才慢慢服帖。\n我常常在想，人穿在身上的其实不是布料，是时间。机器一天能车几百件，可几百件里没有一件记得住是谁的手。手作慢，慢在每一处都有人在场。\n所以衣服旧了我不太舍得扔。领口松了，是它替我记住了太多低头的时刻；袖口磨白了，是桌子、是方向盘、是无数个伏案的下午。\n一件衣服的耐心，说到底是穿它的人的耐心。" },
-  { id:"e2", kind:"article", title:"在缝纫机前想的事", date:"2026.10.02", tags:["随笔"], price:8, downloadNote:"文档 · 5 页",
+  { id:"e2", kind:"article", title:"在缝纫机前想的事", date:"2026.10.02", datetime:"2026-10-02 23:15", city:"北京", tags:["随笔"], price:8, downloadNote:"文档 · 5 页", pinned:false,
     body:"深夜的缝纫机声像一种白噪音，把所有想不通的事都推远了。\n白天的问题都很尖锐：这个系列到底成不成立，这条线要不要改，别人会怎么看。到了晚上踩着踏板，问题就钝了，变成布面上一条匀速的线。线不会反驳你，它只是往前走。\n我后来发现，很多答案不是想出来的，是缝出来的。手在忙的时候，脑子反而安静；脑子安静了，东西自己会浮上来。\n所以如果你也有想不通的事，不一定要坐着想。找一件需要手的活，把它做完。答案常常在最后一针那里等你。" },
-  { id:"e3", kind:"work", title:"亚麻系列 · 手稿三帧", date:"2026.11.02", tags:["手稿"], price:26, downloadNote:"PNG · 3 张",
+  { id:"e3", kind:"work", title:"亚麻系列 · 手稿三帧", date:"2026.11.02", datetime:"2026-11-02 14:30", city:"北京", tags:["手稿"], price:26, downloadNote:"PNG · 3 张", pinned:false,
     images:[W1, W2, W3] },
-  { id:"e4", kind:"work", title:"靛蓝染样 · 试片记录", date:"2026.10.18", tags:["染色"], price:18, downloadNote:"PNG · 2 张",
+  { id:"e4", kind:"work", title:"靛蓝染样 · 试片记录", date:"2026.10.18", datetime:"2026-10-18 16:05", city:"北京", tags:["染色"], price:18, downloadNote:"PNG · 2 张", pinned:false,
     images:[W4, W5] }
 ];
 
@@ -571,9 +681,14 @@ let COMMENTS = {
 };
 /*__DATA_END__*/
 
-/* ═════════ 本机持久化：修改保存在这台设备上，杀后台/刷新都不丢 ═════════ */
+/* ═════════ 本机持久化 ═════════ */
 const LS_KEY = "spacet_data_v1";
 const GH_KEY = "spacet_gh_v1";
+const NAME_KEY = "spacet_name_v1";
+const CK_KEY = "spacet_checkins_v1";
+const DIARY_KEY = "spacet_diary_v1";
+const TRUST_KEY = "spacet_trust_v1";
+const BIO_KEY = "spacet_bio_v1";
 
 function loadLocal(){
   try{
@@ -590,6 +705,27 @@ function saveLocal(){
   try{ localStorage.setItem(LS_KEY, JSON.stringify({ settings: SETTINGS, entries: ENTRIES, comments: COMMENTS })); }
   catch(e){}
 }
+function myName(){
+  try{ return localStorage.getItem(NAME_KEY) || ""; }catch(e){ return ""; }
+}
+function setMyName(n){
+  try{ localStorage.setItem(NAME_KEY, n); }catch(e){}
+}
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function nowStr(){
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + " " +
+         String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+}
+function getCheckins(){
+  try{ return JSON.parse(localStorage.getItem(CK_KEY) || "[]"); }catch(e){ return []; }
+}
+function getDiary(){
+  try{ return JSON.parse(localStorage.getItem(DIARY_KEY) || "[]"); }catch(e){ return []; }
+}
 
 let GH = { user: "NX-u-dot", repo: "spacet", branch: "main", token: "" };
 try{
@@ -604,20 +740,134 @@ let editingId = null;
 let editImgs = [];
 let adminAuthed = false;
 
-/* 口令门 */
+/* ═════════ 口令门（口令 → 验证问题 → 起名字） ═════════ */
+let gateFails = 0;
+let gateLocked = false;
+
+function gateShow(step){
+  $("#gateStepPass").hidden = step !== "pass";
+  $("#gateStepQ").hidden = step !== "q";
+  $("#gateStepName").hidden = step !== "name";
+  $("#gateErr").textContent = "";
+  const input = step === "pass" ? $("#gateInput") : step === "q" ? $("#gateQInput") : $("#gateNameInput");
+  setTimeout(() => input && input.focus(), 60);
+}
+
+function gateNext(){
+  if(SETTINGS.gateQuestion && SETTINGS.gateAnswer && !gateNext.qDone){
+    $("#gateQLabel").textContent = SETTINGS.gateQuestion;
+    gateShow("q");
+    return;
+  }
+  if(!myName()){ gateShow("name"); return; }
+  gateFinish();
+}
+
+function gateFinish(){
+  $("#gate").classList.add("open");
+  doCheckin(true);
+}
+window.gateNext = gateNext;
+
 $("#gateForm").addEventListener("submit", e => {
   e.preventDefault();
-  if($("#gateInput").value.trim() === SETTINGS.pass){
-    $("#gate").classList.add("open");
-    $("#gateErr").textContent = "";
+  if(gateLocked) return;
+  const v = $("#gateInput").value.trim();
+  if(v === SETTINGS.pass){
+    gateNext.qDone = false;
+    gateNext();
   } else {
-    $("#gateErr").textContent = "口令错误";
+    gateFails++;
+    if(gateFails >= 5){
+      gateLocked = true;
+      let left = 30;
+      $("#gateErr").textContent = "尝试过多，请等 " + left + " 秒";
+      const timer = setInterval(() => {
+        left--;
+        if(left <= 0){ clearInterval(timer); gateLocked = false; gateFails = 0; $("#gateErr").textContent = ""; }
+        else $("#gateErr").textContent = "尝试过多，请等 " + left + " 秒";
+      }, 1000);
+    } else {
+      $("#gateErr").textContent = "口令错误";
+    }
     const el = $("#gateInner");
     el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
   }
 });
 
-/* 目录 */
+$("#gateQForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = $("#gateQInput").value.trim();
+  if(v && v === (SETTINGS.gateAnswer || "").trim()){
+    gateNext.qDone = true;
+    gateNext();
+  } else {
+    $("#gateErr").textContent = "回答不对，再想想";
+    const el = $("#gateInner");
+    el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+  }
+});
+
+$("#gateNameForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = $("#gateNameInput").value.trim();
+  if(n.length < 1){ $("#gateErr").textContent = "先写个名字"; return; }
+  setMyName(n);
+  gateNext.qDone = true;
+  gateFinish();
+});
+
+/* 入口直接进管理 */
+$("#gateAdminLink").addEventListener("click", () => {
+  $("#authInput").value = "";
+  $("#authErr").textContent = "";
+  $("#authModal").hidden = false;
+  setTimeout(() => $("#authInput").focus(), 50);
+});
+
+/* ═════════ 打卡 ═════════ */
+function doCheckin(silent){
+  try{
+    let arr = getCheckins();
+    const t = todayStr();
+    if(!arr.includes(t)){
+      arr.push(t);
+      localStorage.setItem(CK_KEY, JSON.stringify(arr));
+      if(!silent) toast("打卡成功 · 第 " + arr.length + " 次");
+    }
+  }catch(e){}
+}
+
+function renderCheckin(){
+  const arr = getCheckins().slice().sort().reverse();
+  const name = myName();
+  $("#ckSub").textContent = name ? "你好，" + name : "你好";
+  const today = todayStr();
+  $("#ckTotal").innerHTML = "累计打卡 <strong>" + arr.length + "</strong> 天" +
+    (arr.includes(today) ? " · 今天已打卡" : "");
+  const box = $("#ckList");
+  box.innerHTML = "";
+  if(arr.length === 0){ box.innerHTML = '<p style="color:var(--fg3);font-size:12.5px;padding:8px 0">还没有记录</p>'; return; }
+  arr.forEach(d => {
+    const row = document.createElement("div");
+    row.className = "ck-item";
+    row.innerHTML = "<span>" + esc(d) + "</span><span>" + (d === today ? "今天" : "") + "</span>";
+    box.appendChild(row);
+  });
+}
+
+$("#navCheckin").addEventListener("click", () => { renderCheckin(); $("#checkinModal").hidden = false; });
+$("#checkinClose").addEventListener("click", () => { $("#checkinModal").hidden = true; });
+
+/* ═════════ 目录 ═════════ */
+function sortedEntries(){
+  return ENTRIES.slice().sort((a, b) => {
+    const pa = a.pinned ? 1 : 0, pb = b.pinned ? 1 : 0;
+    if(pa !== pb) return pb - pa;
+    return String(b.datetime || b.date || "").localeCompare(String(a.datetime || a.date || ""));
+  });
+}
+
 function renderFilters(){
   const box = $("#filters");
   box.innerHTML = "";
@@ -630,29 +880,41 @@ function renderFilters(){
   });
 }
 
+function tagsHTML(tags){
+  if(!tags || !tags.length) return "";
+  return tags.map(t => '<span class="tagchip">' + esc(t) + "</span>").join("");
+}
+
 function renderList(){
-  const list = ENTRIES.filter(en => activeFilter === "all" || en.kind === activeFilter);
+  const list = sortedEntries().filter(en => activeFilter === "all" || en.kind === activeFilter);
   const box = $("#entryList");
   box.innerHTML = "";
   if(list.length === 0){ box.innerHTML = '<p style="color:var(--fg3);font-size:13px;padding:36px 0">—</p>'; return; }
   list.forEach(en => {
     const b = document.createElement("button");
     b.className = "row";
+    const pin = en.pinned ? '<span class="tagchip pinchip">置顶</span>' : "";
+    const meta = (en.datetime || en.date || "") + (en.city ? " · " + en.city : "") + " · " + (en.kind === "article" ? "文章" : "作品");
     b.innerHTML = `
-      <div><span class="r-title">${esc(en.title)}</span><span class="r-meta">${esc(en.date)} · ${en.kind === "article" ? "文章" : "作品"}</span></div>
-      <span class="r-price">${money(en.price)}</span>`;
+      <div><span class="r-title">${esc(en.title)}</span>${pin}${tagsHTML(en.tags)}<span class="r-meta">${esc(meta)}</span></div>
+      <span class="r-price">${en.price > 0 ? money(en.price) : ""}</span>`;
     b.addEventListener("click", () => openEntry(en.id));
     box.appendChild(b);
   });
 }
 
-/* 内容页 */
-function wmHTML(){
-  let h = '<div class="wm" aria-hidden="true">';
-  for(let r = 0; r < 3; r++) for(let c = 0; c < 3; c++){
-    h += `<span style="left:${(c + .5) * 100 / 3}%;top:${(r + .5) * 100 / 3}%">spaceT</span>`;
+/* ═════════ 内容页 ═════════ */
+function videoHTML(url){
+  if(!url) return "";
+  const u = String(url).trim();
+  const bv = (u.match(/bilibili\.com\/video\/(BV[0-9A-Za-z]+)/) || u.match(/^(BV[0-9A-Za-z]+)$/) || [])[1];
+  if(bv){
+    return '<div class="video-embed"><iframe src="https://player.bilibili.com/player.html?bvid=' + esc(bv) + '&autoplay=0" allowfullscreen frameborder="0" scrolling="no"></iframe></div>';
   }
-  return h + "</div>";
+  if(/\.(mp4|webm|mov)(\?.*)?$/i.test(u)){
+    return '<video class="video-native" src="' + esc(u) + '" controls playsinline preload="metadata"></video>';
+  }
+  return '<a class="video-link" href="' + esc(u) + '" target="_blank" rel="noopener">观看视频</a>';
 }
 
 function openEntry(id){
@@ -660,30 +922,50 @@ function openEntry(id){
   if(!en) return;
   currentEntry = en;
   $("#artTitle").textContent = en.title;
-  $("#artMeta").textContent = en.date + (en.tags && en.tags.length ? " · " + en.tags.join(" / ") : "");
+  $("#artTags").innerHTML = tagsHTML(en.tags) + (en.pinned ? '<span class="tagchip pinchip">置顶</span>' : "");
+  $("#artMeta").textContent = (en.datetime || en.date || "") + (en.city ? " · " + en.city : "") + " · " + (en.kind === "article" ? "文章" : "作品");
   const box = $("#artContent");
+  let html = videoHTML(en.video);
   if(en.kind === "article"){
-    box.innerHTML = `<div class="art-body protected">` +
-      (en.body || "").split("\n").filter(p => p.trim()).map(p => `<p>${esc(p)}</p>`).join("") + `</div>`;
+    html += '<div class="art-body protected">' +
+      (en.body || "").split("\n").filter(p => p.trim()).map(p => "<p>" + esc(p) + "</p>").join("") + "</div>";
   } else {
-    box.innerHTML = `<div class="work-grid">` +
-      (en.images || []).map(src => `<div class="work-img protected" style="background-image:url('${src}')">${wmHTML()}</div>`).join("") + `</div>`;
+    html += '<div class="work-grid">' +
+      (en.images || []).map((src, i) => '<div class="work-img" data-img="' + i + '" style="background-image:url(\'' + src + '\')"></div>').join("") + "</div>";
   }
+  box.innerHTML = html;
+  box.querySelectorAll(".work-img").forEach(el => {
+    el.addEventListener("click", () => {
+      const i = Number(el.dataset.img);
+      openLightbox((en.images || [])[i]);
+    });
+  });
   renderComments(id);
-  $("#dlPrice").textContent = "¥" + en.price;
+  const priced = en.price > 0;
+  $("#dlbar").hidden = !priced;
+  if(priced) $("#dlPrice").textContent = money(en.price);
   show("entry");
 }
+
+function openLightbox(src){
+  if(!src) return;
+  $("#lbImg").style.backgroundImage = "url('" + src + "')";
+  $("#lightbox").hidden = false;
+}
+$("#lightbox").addEventListener("click", () => { $("#lightbox").hidden = true; });
 
 function renderComments(id){
   const list = COMMENTS[id] || [];
   $("#cmtTitle").textContent = "留言 " + list.length;
+  const name = myName();
+  $("#cmtSub").textContent = name ? "以「" + name + "」的名义留言" : "请先在前门留下名字";
   const box = $("#cmtList");
   box.innerHTML = "";
   if(list.length === 0){ box.innerHTML = '<p style="color:var(--fg3);font-size:12.5px;padding:4px 0">—</p>'; return; }
   list.forEach(c => {
     const d = document.createElement("div");
     d.className = "cmt";
-    d.innerHTML = `<span class="c-name">${esc(c.name)}</span><span class="c-date">${esc(c.date)}</span><div class="c-text">${esc(c.text)}</div>`;
+    d.innerHTML = '<span class="c-name">' + esc(c.name) + '</span><span class="c-date">' + esc(c.date) + '</span><div class="c-text">' + esc(c.text) + "</div>";
     box.appendChild(d);
   });
 }
@@ -691,7 +973,8 @@ function renderComments(id){
 $("#cmtForm").addEventListener("submit", e => {
   e.preventDefault();
   if(!currentEntry) return;
-  const name = $("#cmtName").value.trim() || "匿名";
+  const name = myName();
+  if(!name){ toast("请先回前门留下名字"); return; }
   const text = $("#cmtText").value.trim();
   if(!text) return;
   const d = new Date();
@@ -702,10 +985,10 @@ $("#cmtForm").addEventListener("submit", e => {
   renderComments(currentEntry.id);
 });
 
-/* 视图 */
+/* ═════════ 视图 ═════════ */
 function show(view){
   ["home","entry","admin"].forEach(v => { $("#view-" + v).hidden = (v !== view); });
-  $("#dlbar").hidden = (view !== "entry");
+  $("#dlbar").hidden = (view !== "entry") || !(currentEntry && currentEntry.price > 0);
   window.scrollTo({ top: 0 });
 }
 
@@ -719,17 +1002,14 @@ document.querySelectorAll("[data-filter]").forEach(a => {
   });
 });
 
-/* 购买 */
+/* ═════════ 购买 ═════════ */
 function qrBox(el, dataURL, label){
-  el.innerHTML = dataURL
-    ? `<img src="${dataURL}" alt="${label}">`
-    : `<span class="q-empty">收款码位置</span>`;
+  el.innerHTML = dataURL ? '<img src="' + dataURL + '" alt="' + label + '">' : '<span class="q-empty">收款码位置</span>';
 }
-
 function openBuy(){
-  if(!currentEntry) return;
+  if(!currentEntry || !(currentEntry.price > 0)) return;
   $("#buyTitle").textContent = currentEntry.title;
-  $("#buySub").textContent = currentEntry.date;
+  $("#buySub").textContent = (currentEntry.datetime || currentEntry.date || "");
   $("#buyAmt").textContent = "¥" + currentEntry.price;
   $("#buyFileInfo").textContent = currentEntry.downloadNote || "文件";
   $("#buyWechatId").textContent = SETTINGS.wechatId || "—";
@@ -753,7 +1033,7 @@ $("#copyWechatBtn").addEventListener("click", () => {
   document.body.removeChild(ta);
 });
 
-/* 内容保护 */
+/* ═════════ 内容保护 ═════════ */
 const insideProtected = el => el && el.closest && el.closest(".protected");
 document.addEventListener("copy", e => { if(insideProtected(e.target)){ e.preventDefault(); toast("仅限在线观看"); } });
 document.addEventListener("cut", e => { if(insideProtected(e.target)){ e.preventDefault(); } });
@@ -764,9 +1044,6 @@ document.addEventListener("keydown", e => {
 });
 
 /* ═════════ 管理员验证：口令 / 指纹·面容 / 本设备免密 ═════════ */
-const TRUST_KEY = "spacet_trust_v1";
-const BIO_KEY = "spacet_bio_v1";
-
 const nativeBio = () => {
   try{ return !!(window.SpaceT && SpaceT.hasBiometric && SpaceT.hasBiometric()); }catch(e){ return false; }
 };
@@ -777,6 +1054,8 @@ const unb64u = s => { const bin = atob(s); const u = new Uint8Array(bin.length);
 function enterAdmin(){
   adminAuthed = true;
   $("#authModal").hidden = true;
+  $("#gate").classList.add("open");
+  doCheckin(true);
   renderAdmin(); show("admin");
 }
 
@@ -815,7 +1094,6 @@ $("#authForm").addEventListener("submit", e => {
   }
 });
 
-/* 指纹 / 面容解锁 */
 $("#bioBtn").addEventListener("click", () => {
   if(nativeBio()){
     window.onBioResult = ok => {
@@ -858,17 +1136,20 @@ $("#clearTrustBtn").addEventListener("click", () => {
   toast("已清除本机快捷进入");
 });
 
-/* 管理：口令 */
+/* ═════════ 管理：口令与验证 ═════════ */
 $("#savePassBtn").addEventListener("click", () => {
   const p = $("#admPass").value.trim();
   const a = $("#admAdminPass").value.trim();
   if(p.length < 4 || a.length < 4){ toast("口令至少 4 位"); return; }
-  SETTINGS.pass = p; SETTINGS.adminPass = a;
+  SETTINGS.pass = p;
+  SETTINGS.adminPass = a;
+  SETTINGS.gateQuestion = $("#admGateQ").value.trim();
+  SETTINGS.gateAnswer = $("#admGateA").value.trim();
   saveLocal();
   toast("已保存");
 });
 
-/* 管理：收款 */
+/* ═════════ 管理：收款 ═════════ */
 function readImg(file, cb){
   const r = new FileReader();
   r.onload = () => cb(r.result);
@@ -889,10 +1170,12 @@ $("#savePayBtn").addEventListener("click", () => {
   toast("已保存");
 });
 
-/* 管理：内容 */
+/* ═════════ 管理：内容 ═════════ */
 function renderAdmin(){
   $("#admPass").value = SETTINGS.pass;
   $("#admAdminPass").value = SETTINGS.adminPass;
+  $("#admGateQ").value = SETTINGS.gateQuestion || "";
+  $("#admGateA").value = SETTINGS.gateAnswer || "";
   $("#admWechatId").value = SETTINGS.wechatId;
   $("#admBuyNote").value = SETTINGS.buyNote;
   $("#ghUser").value = GH.user;
@@ -901,23 +1184,30 @@ function renderAdmin(){
   $("#ghToken").value = GH.token;
   const bindBtn = $("#bindBioBtn");
   if(bindBtn) bindBtn.style.display = (webBio() && !nativeBio()) ? "inline-block" : "none";
-  $("#admWxBox").innerHTML = SETTINGS.wechatQR ? `<img src="${SETTINGS.wechatQR}" alt="微信收款码">` : '<span class="qm-empty">—</span>';
-  $("#admAliBox").innerHTML = SETTINGS.alipayQR ? `<img src="${SETTINGS.alipayQR}" alt="支付宝收款码">` : '<span class="qm-empty">—</span>';
+  $("#admWxBox").innerHTML = SETTINGS.wechatQR ? '<img src="' + SETTINGS.wechatQR + '" alt="微信收款码">' : '<span class="qm-empty">—</span>';
+  $("#admAliBox").innerHTML = SETTINGS.alipayQR ? '<img src="' + SETTINGS.alipayQR + '" alt="支付宝收款码">' : '<span class="qm-empty">—</span>';
 
   const box = $("#admList");
   box.innerHTML = "";
-  ENTRIES.forEach(en => {
+  sortedEntries().forEach(en => {
     const row = document.createElement("div");
     row.className = "adm-entry";
-    row.innerHTML = `
-      <div class="ae-main">
-        <div class="ae-title">${esc(en.title)}</div>
-        <div class="ae-sub">${esc(en.date)} · ${en.kind === "article" ? "文章" : "作品"} · ¥${en.price}</div>
-      </div>
-      <button class="mini-btn" data-edit="${en.id}">编辑</button>
-      <button class="mini-btn" data-del="${en.id}">删除</button>`;
+    const sub = (en.datetime || en.date || "") + " · " + esc(en.city || "") + " · " + (en.kind === "article" ? "文章" : "作品") + " · " + (en.price > 0 ? "¥" + en.price : "不标价");
+    row.innerHTML =
+      '<div class="ae-main"><div class="ae-title">' + esc(en.title) + (en.pinned ? ' <span class="tagchip pinchip">置顶</span>' : "") + '</div>' +
+      '<div class="ae-sub">' + sub + '</div></div>' +
+      '<button class="mini-btn" data-pin="' + en.id + '">' + (en.pinned ? "取消置顶" : "置顶") + '</button>' +
+      '<button class="mini-btn" data-edit="' + en.id + '">编辑</button>' +
+      '<button class="mini-btn" data-del="' + en.id + '">删除</button>';
     box.appendChild(row);
   });
+  box.querySelectorAll("[data-pin]").forEach(b => b.addEventListener("click", () => {
+    const en = ENTRIES.find(x => x.id === b.dataset.pin);
+    if(!en) return;
+    en.pinned = !en.pinned;
+    saveLocal(); renderAdmin(); renderList();
+    toast(en.pinned ? "已置顶" : "已取消置顶");
+  }));
   box.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => openEdit(b.dataset.edit)));
   box.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => {
     const en = ENTRIES.find(x => x.id === b.dataset.del);
@@ -943,7 +1233,11 @@ function openEdit(id){
   $("#fTitle").value = en ? en.title : "";
   $("#fKind").value = en ? en.kind : "article";
   $("#fTags").value = en ? (en.tags || []).join("、") : "";
-  $("#fPrice").value = en ? en.price : "";
+  $("#fPrice").value = en && en.price > 0 ? en.price : "";
+  $("#fWhen").value = en && en.datetime ? en.datetime.replace(" ", "T") : nowStr().replace(" ", "T");
+  $("#fCity").value = en ? (en.city || "") : "";
+  $("#fPin").checked = en ? !!en.pinned : false;
+  $("#fVideo").value = en ? (en.video || "") : "";
   $("#fBody").value = en && en.body ? en.body : "";
   $("#fNote").value = en ? (en.downloadNote || "") : "";
   editImgs = en && en.images ? en.images.slice() : [];
@@ -958,7 +1252,7 @@ function renderEditImgs(){
   editImgs.forEach((src, i) => {
     const d = document.createElement("div");
     d.className = "ei";
-    d.style.backgroundImage = `url('${src}')`;
+    d.style.backgroundImage = "url('" + src + "')";
     const b = document.createElement("button");
     b.textContent = "✕";
     b.addEventListener("click", () => { editImgs.splice(i, 1); renderEditImgs(); });
@@ -978,11 +1272,21 @@ $("#editCancel").addEventListener("click", () => { $("#editModal").hidden = true
 
 $("#editSave").addEventListener("click", () => {
   const title = $("#fTitle").value.trim();
-  const price = parseFloat($("#fPrice").value);
-  if(!title || !(price >= 0)){ toast("标题与价格"); return; }
+  if(!title){ toast("先填标题"); return; }
+  const priceRaw = $("#fPrice").value.trim();
+  const price = priceRaw === "" ? null : Number(priceRaw);
+  if(price !== null && !(price >= 0)){ toast("价格填一个数字，或留空"); return; }
   const kind = $("#fKind").value;
+  const whenVal = $("#fWhen").value;
+  const datetime = whenVal ? whenVal.replace("T", " ") : nowStr();
   const base = {
-    title, kind, price,
+    title, kind,
+    price: price === 0 ? null : price,
+    datetime,
+    date: datetime.slice(0, 10).replace(/-/g, "."),
+    city: $("#fCity").value.trim(),
+    pinned: $("#fPin").checked,
+    video: $("#fVideo").value.trim(),
     tags: $("#fTags").value.split(/[、,，;；\s]+/).map(s => s.trim()).filter(Boolean),
     downloadNote: $("#fNote").value.trim()
   };
@@ -991,21 +1295,49 @@ $("#editSave").addEventListener("click", () => {
   if(editingId){
     Object.assign(ENTRIES.find(x => x.id === editingId), base);
   } else {
-    const d = new Date();
-    const date = d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
-    ENTRIES.unshift({ id: "e" + Date.now(), date, ...base });
+    ENTRIES.unshift({ id: "e" + Date.now(), ...base });
   }
   $("#editModal").hidden = true;
   saveLocal();
   renderAdmin(); renderList(); toast("已保存");
 });
 
-/* 导出 */
+/* ═════════ 日记（仅本机） ═════════ */
+function renderDiary(){
+  const list = getDiary().slice().reverse();
+  const box = $("#diaryList");
+  box.innerHTML = "";
+  if(list.length === 0){ box.innerHTML = '<p style="color:var(--fg3);font-size:12.5px">还没有日记</p>'; return; }
+  list.forEach(d => {
+    const row = document.createElement("div");
+    row.className = "diary-item";
+    row.innerHTML = '<div class="d-time"><span>' + esc(d.dt) + '</span><button data-diary-del="' + d.id + '">删除</button></div><div>' + esc(d.text).replace(/\n/g, "<br>") + "</div>";
+    box.appendChild(row);
+  });
+  box.querySelectorAll("[data-diary-del]").forEach(b => b.addEventListener("click", () => {
+    const arr = getDiary().filter(x => x.id !== b.dataset.diaryDel);
+    try{ localStorage.setItem(DIARY_KEY, JSON.stringify(arr)); }catch(e){}
+    renderDiary();
+  }));
+}
+$("#diarySave").addEventListener("click", () => {
+  const text = $("#diaryText").value.trim();
+  if(!text){ toast("写点什么"); return; }
+  const arr = getDiary();
+  arr.push({ id: "d" + Date.now(), dt: nowStr(), text });
+  try{ localStorage.setItem(DIARY_KEY, JSON.stringify(arr)); }catch(e){ toast("本机存储已满"); }
+  $("#diaryText").value = "";
+  renderDiary();
+  toast("已存");
+});
+
+/* ═════════ 导出 / 导入 ═════════ */
 $("#btnExport").addEventListener("click", () => {
   const data = {
-    settings: { pass: SETTINGS.pass, adminPass: SETTINGS.adminPass, wechatId: SETTINGS.wechatId, buyNote: SETTINGS.buyNote, hasWechatQR: !!SETTINGS.wechatQR, hasAlipayQR: !!SETTINGS.alipayQR },
+    settings: { pass: SETTINGS.pass, adminPass: SETTINGS.adminPass, gateQuestion: SETTINGS.gateQuestion, gateAnswer: SETTINGS.gateAnswer, wechatId: SETTINGS.wechatId, buyNote: SETTINGS.buyNote, hasWechatQR: !!SETTINGS.wechatQR, hasAlipayQR: !!SETTINGS.alipayQR },
     entries: ENTRIES.map(en => ({
-      kind: en.kind, title: en.title, date: en.date, tags: en.tags, price: en.price,
+      kind: en.kind, title: en.title, datetime: en.datetime, city: en.city,
+      tags: en.tags, price: en.price, pinned: en.pinned, video: en.video,
       downloadNote: en.downloadNote, body: en.body,
       imageCount: en.images ? en.images.length : 0
     }))
@@ -1014,11 +1346,6 @@ $("#btnExport").addEventListener("click", () => {
   $("#exportModal").hidden = false;
 });
 
-/* 导入 */
-const todayStr = () => {
-  const d = new Date();
-  return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
-};
 $("#btnImport").addEventListener("click", () => {
   let data;
   try { data = JSON.parse($("#importText").value); }
@@ -1026,19 +1353,22 @@ $("#btnImport").addEventListener("click", () => {
   if(!data || typeof data !== "object"){ toast("数据格式不对"); return; }
   if(data.settings && typeof data.settings === "object"){
     const s = data.settings;
-    if(typeof s.pass === "string" && s.pass) SETTINGS.pass = s.pass;
-    if(typeof s.adminPass === "string" && s.adminPass) SETTINGS.adminPass = s.adminPass;
-    if(typeof s.wechatId === "string") SETTINGS.wechatId = s.wechatId;
-    if(typeof s.buyNote === "string") SETTINGS.buyNote = s.buyNote;
+    ["pass","adminPass","gateQuestion","gateAnswer","wechatId","buyNote"].forEach(k => {
+      if(typeof s[k] === "string") SETTINGS[k] = s[k];
+    });
   }
   if(Array.isArray(data.entries)){
     ENTRIES = data.entries.map((en, i) => ({
       id: "e" + Date.now() + "_" + i,
       kind: en.kind === "work" ? "work" : "article",
       title: String(en.title || ""),
-      date: en.date || todayStr(),
+      datetime: en.datetime || nowStr(),
+      date: (en.datetime || nowStr()).slice(0, 10).replace(/-/g, "."),
+      city: en.city || "",
       tags: Array.isArray(en.tags) ? en.tags : [],
-      price: Number(en.price) >= 0 ? Number(en.price) : 0,
+      price: Number(en.price) > 0 ? Number(en.price) : null,
+      pinned: !!en.pinned,
+      video: en.video || "",
       downloadNote: en.downloadNote || "",
       body: en.body || "",
       images: []
@@ -1048,16 +1378,8 @@ $("#btnImport").addEventListener("click", () => {
   renderAdmin(); renderFilters(); renderList();
   toast("已导入（作品图片需重新上传）");
 });
-$("#exportClose").addEventListener("click", () => { $("#exportModal").hidden = true; });
-$("#exportCloseBtn").addEventListener("click", () => { $("#exportModal").hidden = true; });
-$("#copyExport").addEventListener("click", () => {
-  const t = $("#exportText");
-  t.removeAttribute("readonly"); t.select();
-  try{ document.execCommand("copy"); toast("已复制"); } catch(e){ toast("请手动复制"); }
-  t.setAttribute("readonly", "");
-});
 
-/* ═════════ 一键发布到线上（GitHub） ═════════ */
+/* ═════════ 发布到线上（GitHub） ═════════ */
 function pubStatus(msg){ const el = $("#pubStatus"); if(el) el.textContent = msg; }
 
 $("#saveGh").addEventListener("click", () => {
@@ -1111,18 +1433,42 @@ $("#btnPublish").addEventListener("click", async () => {
   }
 });
 
+$("#exportClose").addEventListener("click", () => { $("#exportModal").hidden = true; });
+$("#exportCloseBtn").addEventListener("click", () => { $("#exportModal").hidden = true; });
+$("#copyExport").addEventListener("click", () => {
+  const t = $("#exportText");
+  t.removeAttribute("readonly"); t.select();
+  try{ document.execCommand("copy"); toast("已复制"); } catch(e){ toast("请手动复制"); }
+  t.setAttribute("readonly", "");
+});
+
+/* ═════════ 返回键（APP 调用）：逐层退出 ═════════ */
+window.appBack = function(){
+  try{
+    if(!$("#lightbox").hidden){ $("#lightbox").hidden = true; return true; }
+    const modals = ["#buyModal","#authModal","#editModal","#exportModal","#checkinModal"];
+    for(const m of modals){
+      if(!$(m).hidden){ $(m).hidden = true; return true; }
+    }
+    if(!$("#view-entry").hidden || !$("#view-admin").hidden){ show("home"); return true; }
+    return false;
+  }catch(e){ return false; }
+};
+
 document.addEventListener("keydown", e => {
   if(e.key === "Escape"){
-    if(!$("#buyModal").hidden) closeBuy();
-    else if(!$("#authModal").hidden) $("#authModal").hidden = true;
-    else if(!$("#editModal").hidden) $("#editModal").hidden = true;
-    else if(!$("#exportModal").hidden) $("#exportModal").hidden = true;
+    if(!$("#lightbox").hidden){ $("#lightbox").hidden = true; return; }
+    const modals = ["#buyModal","#authModal","#editModal","#exportModal","#checkinModal"];
+    for(const m of modals){
+      if(!$(m).hidden){ $(m).hidden = true; return; }
+    }
   }
 });
 
-/* 初始化 */
+/* ═════════ 初始化 ═════════ */
 renderFilters();
 renderList();
+renderDiary();
 </script>
 </body>
 </html>
