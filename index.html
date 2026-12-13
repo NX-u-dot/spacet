@@ -44,7 +44,6 @@
     font-size:14px; cursor:pointer; letter-spacing:.05em;
   }
   .g-err{ font-size:12px; color:var(--fg); height:18px; margin-top:8px; }
-  .bio-hint{ font-size:11.5px; color:var(--fg3); margin-top:10px; line-height:1.7; }
   .gate-q{ font-size:13.5px; color:var(--fg2); margin-bottom:10px; line-height:1.6; }
   .gate-hint{ font-size:11.5px; color:var(--fg3); margin-top:22px; letter-spacing:.04em; }
   .gate-hint a{ color:var(--fg2); text-decoration:underline; cursor:pointer; }
@@ -86,6 +85,7 @@
     font-weight:400; letter-spacing:.03em; white-space:nowrap;
   }
   .pinchip{ border-color:var(--fg); color:var(--fg); }
+  .soldchip{ border-color:var(--fg); color:var(--fg); }
 
   /* ── 内容页 ── */
   .back{ background:none; border:none; cursor:pointer; color:var(--fg2); font-size:13.5px; padding:4px 0; margin:24px 0 18px; }
@@ -93,6 +93,8 @@
   .art-head{ border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:28px; }
   .art-head h2{ font-size:clamp(22px,3.4vw,28px); font-weight:700; letter-spacing:-.01em; display:inline; }
   .art-meta{ font-size:12px; color:var(--fg3); margin-top:8px; }
+  .chat-link{ background:none; border:none; font-size:12.5px; color:var(--fg2); text-decoration:underline; cursor:pointer; margin-left:12px; }
+  .chat-link:hover{ color:var(--fg); }
 
   .protected{ user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
   .art-body{ max-width:40em; padding-bottom:24px; }
@@ -146,11 +148,13 @@
   }
   .dl-inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
   .dl-price{ font-size:15px; font-weight:700; }
+  .dl-stock{ font-size:12px; color:var(--fg3); font-weight:400; margin-left:10px; }
   .btn{
     background:var(--fg); color:#fff; border:none; border-radius:0;
     padding:10px 26px; font-size:13.5px; cursor:pointer; letter-spacing:.04em;
   }
   .btn:hover{ background:#333; }
+  .btn[disabled]{ background:#bbb; cursor:not-allowed; }
   .btn-line{
     background:#fff; color:var(--fg); border:1px solid var(--fg);
     border-radius:0; padding:9px 20px; font-size:13px; cursor:pointer;
@@ -172,7 +176,7 @@
   .m-sub{ font-size:12.5px; color:var(--fg3); margin-bottom:18px; }
   .close-x{
     position:absolute; top:14px; right:16px; background:none; border:none;
-    font-size:16px; color:var(--fg2); cursor:pointer;
+    font-size:16px; color:var(--fg2); cursor:pointer; z-index:3;
   }
   .close-x:hover{ color:var(--fg); }
 
@@ -180,12 +184,12 @@
   .steps li{ display:flex; gap:12px; padding:6px 0; font-size:13.5px; align-items:baseline; }
   .s-n{ font-size:12px; color:var(--fg3); flex:none; width:16px; }
 
-  .qr-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
-  .qr-card{ border:1px solid var(--line); padding:10px; text-align:center; }
-  .q-label{ font-size:12px; color:var(--fg2); margin-bottom:8px; }
-  .q-box{ width:100%; max-width:150px; margin:0 auto; aspect-ratio:1; background:#fff; display:grid; place-items:center; }
-  .q-box img{ width:100%; height:100%; object-fit:contain; }
-  .q-empty{ font-size:11.5px; color:var(--fg3); line-height:1.6; }
+  .qty-row{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; font-size:14px; }
+  .stepper{
+    display:inline-flex; align-items:center; border:1px solid var(--line);
+  }
+  .stepper button{ width:36px; height:34px; background:none; border:none; font-size:16px; cursor:pointer; }
+  .stepper span{ min-width:42px; text-align:center; font-size:14px; }
 
   .wechat-line{
     display:flex; align-items:center; justify-content:space-between; gap:12px;
@@ -193,7 +197,6 @@
   }
   .wechat-line .w-id{ font-weight:600; }
   .wechat-line button{ background:none; border:none; font-size:12.5px; color:var(--fg2); text-decoration:underline; cursor:pointer; }
-  .buy-note{ font-size:11.5px; color:var(--fg3); white-space:pre-line; }
 
   /* 打卡 */
   .ck-total{ font-size:13.5px; margin-bottom:6px; }
@@ -201,6 +204,58 @@
   .ck-list{ max-height:220px; overflow-y:auto; border-top:1px solid var(--line); margin-top:10px; }
   .ck-item{ display:flex; justify-content:space-between; font-size:12.5px; color:var(--fg2); padding:6px 0; border-bottom:1px solid var(--line); }
   .ck-note{ font-size:11px; color:var(--fg3); margin-top:10px; }
+
+  /* ── 聊天窗口 ── */
+  .thread-box{
+    width:min(560px,96vw); height:min(660px,88vh);
+    display:flex; flex-direction:column; padding:0;
+  }
+  .thread-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:13px 18px; border-bottom:1px solid var(--line); flex:none;
+  }
+  .thread-head h3{ font-size:15px; margin:0; padding:0; }
+  .thread-body{ flex:1; overflow-y:auto; padding:14px 16px; background:#fafafa; }
+  .tmsg{ margin-bottom:12px; max-width:86%; }
+  .tmsg .tmeta{ font-size:10.5px; color:var(--fg3); margin-bottom:3px; }
+  .tmsg .bubble{
+    padding:9px 13px; font-size:13.5px; line-height:1.65;
+    border:1px solid var(--line); background:#fff;
+    white-space:pre-wrap; word-break:break-word;
+  }
+  .tmsg.mine{ margin-left:auto; }
+  .tmsg.mine .tmeta{ text-align:right; }
+  .tmsg.mine .bubble{ background:var(--fg); color:#fff; border-color:var(--fg); }
+  .tmsg img.chat-img{ max-width:100%; max-height:220px; border:1px solid var(--line); display:block; cursor:zoom-in; background:#fff; }
+  .tmsg a.chat-file{ display:block; font-size:13px; color:inherit; text-decoration:underline; word-break:break-all; }
+  .ocard{ border:1px solid var(--fg); background:#fff; padding:12px 14px; font-size:13px; max-width:100%; }
+  .ocard .oc-title{ font-weight:700; margin-bottom:4px; }
+  .ocard .oc-line{ color:var(--fg2); font-size:12.5px; }
+  .ocard .oc-status{ display:inline-block; font-size:11px; border:1px solid var(--fg); padding:0 8px; margin-top:8px; }
+  .ocard .oc-actions{ margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; }
+  .ocard .oc-actions button{ padding:6px 14px; font-size:12.5px; }
+  .qr-mini2{ display:flex; gap:12px; margin-top:10px; flex-wrap:wrap; }
+  .qr-mini2 .qm2{ width:130px; text-align:center; font-size:11px; color:var(--fg2); }
+  .qr-mini2 img{ width:130px; height:130px; object-fit:contain; border:1px solid var(--line); background:#fff; cursor:zoom-in; }
+  .thread-input{
+    flex:none; border-top:1px solid var(--line); padding:10px 12px;
+    display:flex; gap:8px; align-items:flex-end;
+  }
+  .thread-input textarea{
+    flex:1; border:1px solid var(--line); padding:9px 10px;
+    font-size:13.5px; resize:none; height:42px;
+  }
+  .thread-input .attach{
+    background:#fff; border:1px solid var(--line);
+    width:42px; height:42px; font-size:16px; cursor:pointer; flex:none;
+  }
+  .thread-input .sendbtn{
+    background:var(--fg); color:#fff; border:none;
+    padding:0 18px; height:42px; font-size:13px; cursor:pointer; flex:none;
+  }
+  .thread-foot{ flex:none; padding:6px 14px; border-top:1px dashed var(--line); font-size:11px; color:var(--fg3); }
+  .thread-foot a{ color:var(--fg2); text-decoration:underline; cursor:pointer; }
+  .chat-off{ text-align:center; color:var(--fg2); font-size:13px; padding:40px 20px; line-height:2; }
 
   /* ── 管理 ── */
   .adm-title{ font-size:22px; font-weight:700; margin:6px 0 20px; }
@@ -239,6 +294,13 @@
     padding:4px 12px; font-size:12px; cursor:pointer; flex:none;
   }
   .mini-btn:hover{ border-color:var(--fg); }
+  .adm-thread{
+    display:flex; justify-content:space-between; gap:10px;
+    padding:10px 2px; border-top:1px solid var(--line);
+    cursor:pointer; font-size:13.5px;
+  }
+  .adm-thread:hover{ background:#fafafa; }
+  .adm-thread .at-sub{ font-size:11.5px; color:var(--fg3); }
   .export-area{
     width:100%; font-family:ui-monospace,Consolas,monospace; font-size:11px;
     line-height:1.5; border:1px solid var(--line); border-radius:0;
@@ -287,7 +349,7 @@
 </head>
 <body>
 
-<!-- 口令门（三步：口令 → 验证问题（可选）→ 起名字） -->
+<!-- 口令门（口令 → 验证问题 → 名字） -->
 <div class="gate" id="gate">
   <div class="gate-inner" id="gateInner">
     <div class="g-logo">spaceT</div>
@@ -308,7 +370,7 @@
     </div>
 
     <div id="gateStepName" hidden>
-      <p class="gate-q">留下你的名字（一部手机只用一个名字，留言和打卡都会用它）</p>
+      <p class="gate-q">留下你的名字（一部手机只用一个名字，留言和聊天都会用它）</p>
       <form class="g-form" id="gateNameForm">
         <input type="text" id="gateNameInput" placeholder="你的名字" maxlength="12" autocomplete="off" aria-label="名字">
         <button type="submit">进入</button>
@@ -316,7 +378,7 @@
     </div>
 
     <div class="g-err" id="gateErr"></div>
-    <div class="gate-hint">演示口令：space2026 · <a id="gateAdminLink">管理员入口</a></div>
+    <div class="gate-hint"><a id="gateAdminLink">管理员入口</a></div>
   </div>
 </div>
 
@@ -325,8 +387,6 @@
   <div class="wrap tb-inner">
     <button class="brand" id="brandBtn">spaceT</button>
     <nav class="tb-links">
-      <a href="javascript:void(0)" data-filter="article">文章</a>
-      <a href="javascript:void(0)" data-filter="work">作品</a>
       <a href="javascript:void(0)" id="navCheckin">打卡</a>
       <a href="javascript:void(0)" id="navAdmin">管理</a>
     </nav>
@@ -349,6 +409,7 @@
     <div class="art-head">
       <h2 id="artTitle"></h2><span id="artTags"></span>
       <div class="art-meta" id="artMeta"></div>
+      <button class="chat-link" id="chatBtnEntry">私聊店主</button>
     </div>
     <div id="artContent"></div>
 
@@ -383,7 +444,7 @@
       <div class="adm-row" style="margin-bottom:12px">
         <div class="field">
           <label>访客验证问题（留空则不提问）</label>
-          <input type="text" id="admGateQ" placeholder="例如：我的生日是几月？">
+          <input type="text" id="admGateQ">
         </div>
         <div class="field">
           <label>标准答案</label>
@@ -412,14 +473,44 @@
         </div>
       </div>
       <div class="field">
-        <label>微信号</label>
+        <label>微信号（隐藏兜底通道，只在私聊窗口里露出）</label>
         <input type="text" id="admWechatId">
       </div>
       <div class="field">
-        <label>购买说明</label>
+        <label>交易说明</label>
         <textarea id="admBuyNote" rows="2"></textarea>
       </div>
       <button class="btn-line" id="savePayBtn">保存</button>
+    </div>
+
+    <div class="adm-sec">
+      <h4>订单与对话</h4>
+      <div style="display:flex;gap:10px;margin-bottom:10px">
+        <button class="btn-line" id="loadThreadsBtn" style="padding:6px 16px;font-size:12.5px">刷新</button>
+      </div>
+      <div id="admThreads"></div>
+    </div>
+
+    <div class="adm-sec">
+      <h4>同步服务（聊天与订单的通道）</h4>
+      <div class="field">
+        <label>Supabase 项目地址（https://xxxx.supabase.co）</label>
+        <input type="text" id="admSyncUrl" placeholder="https://xxxx.supabase.co">
+      </div>
+      <div class="field">
+        <label>anon 公钥（eyJ…，公开也无妨的设计）</label>
+        <textarea id="admSyncKey" rows="2" placeholder="eyJhbGci…"></textarea>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+        <button class="btn-line" id="saveSync">保存</button>
+        <button class="btn-line" id="testSync">测试连接</button>
+      </div>
+      <p id="syncStatus" style="font-size:12px;color:var(--fg3)"></p>
+      <details style="margin-top:10px;font-size:12px;color:var(--fg2)">
+        <summary style="cursor:pointer">首次使用：在 Supabase 的 SQL Editor 里运行这段建表语句（一次即可）</summary>
+        <textarea class="export-area" id="sqlText" rows="14" readonly></textarea>
+      </details>
+      <p style="font-size:11.5px;color:var(--fg3);margin-top:8px">注意：保存后要点一次「发布到线上」，访客端才能连上。</p>
     </div>
 
     <div class="adm-sec">
@@ -446,7 +537,7 @@
       </div>
       <div class="field">
         <label>导入（粘贴导出的数据）</label>
-        <textarea id="importText" rows="3" placeholder='{"settings": …, "entries": …}'></textarea>
+        <textarea id="importText" rows="3" placeholder='{"settings": …}'></textarea>
       </div>
       <button class="btn-line" id="btnImport">导入</button>
 
@@ -474,49 +565,67 @@
 <footer>
   <div class="wrap">
     <span>© spaceT</span>
-    <span>演示原型</span>
   </div>
 </footer>
 
-<!-- 购买条 -->
+<!-- 下单条 -->
 <div class="dlbar" id="dlbar" hidden>
   <div class="wrap dl-inner">
-    <div class="dl-price" id="dlPrice">¥0</div>
-    <button class="btn" id="buyBtn">购买下载</button>
+    <div class="dl-price"><span id="dlPrice">¥0</span><span class="dl-stock" id="dlStock"></span></div>
+    <button class="btn" id="orderBtn">下单</button>
   </div>
 </div>
 
 <!-- 全屏看图 -->
 <div class="lightbox" id="lightbox" hidden><div class="lb-img" id="lbImg"></div></div>
 
-<!-- 购买弹窗 -->
-<div class="modal" id="buyModal" hidden role="dialog" aria-modal="true" aria-label="购买">
-  <div class="mbox">
-    <button class="close-x" id="buyClose" aria-label="关闭">✕</button>
-    <h3 id="buyTitle"></h3>
-    <p class="m-sub" id="buySub"></p>
-    <ol class="steps">
-      <li><span class="s-n">1</span><span>扫码付款 <strong id="buyAmt"></strong></span></li>
-      <li><span class="s-n">2</span><span>加微信，发付款截图</span></li>
-      <li><span class="s-n">3</span><span>收文件（<span id="buyFileInfo"></span>）</span></li>
-    </ol>
-    <div class="qr-row">
-      <div class="qr-card">
-        <div class="q-label">微信</div>
-        <div class="q-box" id="buyWxBox"></div>
-      </div>
-      <div class="qr-card">
-        <div class="q-label">支付宝</div>
-        <div class="q-box" id="buyAliBox"></div>
+<!-- 下单弹窗 -->
+<div class="modal" id="orderModal" hidden role="dialog" aria-modal="true" aria-label="下单">
+  <div class="mbox" style="width:min(400px,94vw)">
+    <button class="close-x" id="orderClose" aria-label="关闭">✕</button>
+    <h3 id="orderTitle"></h3>
+    <p class="m-sub" id="orderSub"></p>
+    <div class="qty-row">
+      <span>数量</span>
+      <div class="stepper">
+        <button id="oqMinus" aria-label="减少">−</button>
+        <span id="oqVal">1</span>
+        <button id="oqPlus" aria-label="增加">+</button>
       </div>
     </div>
-    <div class="wechat-line">
-      <span>微信：<span class="w-id" id="buyWechatId">—</span></span>
-      <button id="copyWechatBtn">复制</button>
+    <div class="field">
+      <label>联系方式（微信号或手机号，方便确认订单）</label>
+      <input type="text" id="oContact" placeholder="选填，但填了更好联系你">
     </div>
-    <p class="buy-note" id="buyNote"></p>
+    <div class="field">
+      <label>备注（选填）</label>
+      <input type="text" id="oNote" placeholder="比如：想要什么颜色">
+    </div>
+    <div class="qty-row" style="border-top:1px dashed var(--line);padding-top:12px">
+      <span>合计</span><strong id="oTotal">¥0</strong>
+    </div>
+    <button class="btn" id="oSubmit" style="width:100%">提交订单</button>
+    <p style="font-size:11.5px;color:var(--fg3);margin-top:10px;line-height:1.7">提交后店主会先确认数量和库存，确认无误后在这扇私聊窗口里把收款码发给你。付款后在这里把截图发回来即可。</p>
   </div>
 </div>
+
+<!-- 私聊窗口 -->
+<div class="modal" id="threadModal" hidden role="dialog" aria-modal="true" aria-label="私聊">
+  <div class="mbox thread-box">
+    <div class="thread-head">
+      <h3 id="threadTitle">私聊</h3>
+      <button class="close-x" id="threadClose" style="position:static" aria-label="关闭">✕</button>
+    </div>
+    <div class="thread-body" id="threadBody"></div>
+    <div class="thread-input">
+      <button class="attach" id="chatAttach" aria-label="发送文件">＋</button>
+      <textarea id="chatText" placeholder="说点什么"></textarea>
+      <button class="sendbtn" id="chatSend">发送</button>
+    </div>
+    <div class="thread-foot" id="threadFoot"></div>
+  </div>
+</div>
+<input type="file" id="chatFile" hidden>
 
 <!-- 管理员验证 -->
 <div class="modal" id="authModal" hidden role="dialog" aria-modal="true" aria-label="管理员验证">
@@ -570,9 +679,15 @@
         <label>标签（顿号分隔）</label>
         <input type="text" id="fTags">
       </div>
+    </div>
+    <div class="adm-row" style="margin-bottom:12px">
       <div class="field">
         <label>价格（元，留空 = 不标价）</label>
         <input type="number" id="fPrice" min="0" step="1" placeholder="不填就不标价">
+      </div>
+      <div class="field">
+        <label>库存数量（留空 = 不限量）</label>
+        <input type="number" id="fStock" min="0" step="1" placeholder="不限量">
       </div>
     </div>
     <div class="adm-row" style="margin-bottom:12px">
@@ -602,7 +717,7 @@
       <div class="edit-imgs" id="fImgsPreview"></div>
     </div>
     <div class="field">
-      <label>文件说明（购买后你发给买家的是什么）</label>
+      <label>文件说明（交易后你发给买家的内容）</label>
       <input type="text" id="fNote">
     </div>
     <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px">
@@ -660,6 +775,11 @@ let ENTRIES = [{"id":"e1797192246367_0","kind":"work","title":"自设","datetime
 let COMMENTS = {"e1":[{"name":"阿鹿","text":"读到最后一句突然安静了。","date":"11-21"}],"e3":[{"name":"阿鹿","text":"第二帧的褶子太好看了。","date":"11-02"}]};
 /*__DATA_END__*/
 
+/* 兼容旧数据 */
+if(SETTINGS.syncUrl == null) SETTINGS.syncUrl = "";
+if(SETTINGS.syncKey == null) SETTINGS.syncKey = "";
+ENTRIES.forEach(e => { if(e.stock === undefined) e.stock = null; });
+
 /* ═════════ 本机持久化 ═════════ */
 const LS_KEY = "spacet_data_v1";
 const GH_KEY = "spacet_gh_v1";
@@ -668,6 +788,7 @@ const CK_KEY = "spacet_checkins_v1";
 const DIARY_KEY = "spacet_diary_v1";
 const TRUST_KEY = "spacet_trust_v1";
 const BIO_KEY = "spacet_bio_v1";
+const VID_KEY = "spacet_vid_v1";
 
 function loadLocal(){
   try{
@@ -689,6 +810,13 @@ function myName(){
 }
 function setMyName(n){
   try{ localStorage.setItem(NAME_KEY, n); }catch(e){}
+}
+function deviceId(){
+  try{
+    let v = localStorage.getItem(VID_KEY);
+    if(!v){ v = "v" + Math.random().toString(36).slice(2, 10); localStorage.setItem(VID_KEY, v); }
+    return v;
+  }catch(e){ return "v0"; }
 }
 function todayStr(){
   const d = new Date();
@@ -719,6 +847,50 @@ let editingId = null;
 let editImgs = [];
 let adminAuthed = false;
 
+/* ═════════ 同步通道（Supabase REST，免 SDK） ═════════ */
+const SIM = {
+  on(){ return !!(SETTINGS.syncUrl && SETTINGS.syncKey); },
+  base(){ return String(SETTINGS.syncUrl).replace(/\/+$/, ""); },
+  hdr(extra){
+    return Object.assign({
+      "Content-Type": "application/json",
+      "apikey": SETTINGS.syncKey,
+      "Authorization": "Bearer " + SETTINGS.syncKey
+    }, extra || {});
+  },
+  async insert(table, row){
+    const r = await fetch(this.base() + "/rest/v1/" + table, {
+      method: "POST",
+      headers: this.hdr({ "Prefer": "return=minimal" }),
+      body: JSON.stringify(row)
+    });
+    if(!r.ok) throw new Error("sync " + r.status);
+  },
+  async select(table, q){
+    const r = await fetch(this.base() + "/rest/v1/" + table + "?select=*&" + q, {
+      headers: this.hdr(), cache: "no-store"
+    });
+    if(!r.ok) throw new Error("sync " + r.status);
+    return r.json();
+  }
+};
+
+const SQL_TEXT = [
+  "create table if not exists messages (",
+  "  id bigint generated always as identity primary key,",
+  "  thread text not null,",
+  "  role text not null default 'visitor',",
+  "  name text,",
+  "  kind text default 'text',",
+  "  body text,",
+  "  meta jsonb,",
+  "  created_at timestamptz default now()",
+  ");",
+  "alter table messages enable row level security;",
+  'create policy "m_read" on messages for select using (true);',
+  'create policy "m_write" on messages for insert with check (true);'
+].join("\n");
+
 /* ═════════ 口令门（口令 → 验证问题 → 起名字） ═════════ */
 let gateFails = 0;
 let gateLocked = false;
@@ -746,7 +918,6 @@ function gateFinish(){
   $("#gate").classList.add("open");
   doCheckin(true);
 }
-window.gateNext = gateNext;
 
 $("#gateForm").addEventListener("submit", e => {
   e.preventDefault();
@@ -873,9 +1044,10 @@ function renderList(){
     const b = document.createElement("button");
     b.className = "row";
     const pin = en.pinned ? '<span class="tagchip pinchip">置顶</span>' : "";
+    const sold = (en.stock === 0) ? '<span class="tagchip soldchip">已售罄</span>' : "";
     const meta = (en.datetime || en.date || "") + (en.city ? " · " + en.city : "") + " · " + (en.kind === "article" ? "文章" : "作品");
     b.innerHTML = `
-      <div><span class="r-title">${esc(en.title)}</span>${pin}${tagsHTML(en.tags)}<span class="r-meta">${esc(meta)}</span></div>
+      <div><span class="r-title">${esc(en.title)}</span>${pin}${sold}${tagsHTML(en.tags)}<span class="r-meta">${esc(meta)}</span></div>
       <span class="r-price">${en.price > 0 ? money(en.price) : ""}</span>`;
     b.addEventListener("click", () => openEntry(en.id));
     box.appendChild(b);
@@ -901,7 +1073,7 @@ function openEntry(id){
   if(!en) return;
   currentEntry = en;
   $("#artTitle").textContent = en.title;
-  $("#artTags").innerHTML = tagsHTML(en.tags) + (en.pinned ? '<span class="tagchip pinchip">置顶</span>' : "");
+  $("#artTags").innerHTML = tagsHTML(en.tags) + (en.pinned ? '<span class="tagchip pinchip">置顶</span>' : "") + ((en.stock === 0) ? '<span class="tagchip soldchip">已售罄</span>' : "");
   $("#artMeta").textContent = (en.datetime || en.date || "") + (en.city ? " · " + en.city : "") + " · " + (en.kind === "article" ? "文章" : "作品");
   const box = $("#artContent");
   let html = videoHTML(en.video);
@@ -922,7 +1094,14 @@ function openEntry(id){
   renderComments(id);
   const priced = en.price > 0;
   $("#dlbar").hidden = !priced;
-  if(priced) $("#dlPrice").textContent = money(en.price);
+  if(priced){
+    $("#dlPrice").textContent = money(en.price);
+    const soldOut = en.stock === 0;
+    $("#dlStock").textContent = en.stock == null ? "" : (soldOut ? "已售罄" : "剩 " + en.stock + " 件");
+    const btn = $("#orderBtn");
+    btn.disabled = soldOut;
+    btn.textContent = soldOut ? "已售罄" : "下单";
+  }
   show("entry");
 }
 
@@ -981,36 +1160,284 @@ document.querySelectorAll("[data-filter]").forEach(a => {
   });
 });
 
-/* ═════════ 购买 ═════════ */
-function qrBox(el, dataURL, label){
-  el.innerHTML = dataURL ? '<img src="' + dataURL + '" alt="' + label + '">' : '<span class="q-empty">收款码位置</span>';
-}
-function openBuy(){
-  if(!currentEntry || !(currentEntry.price > 0)) return;
-  $("#buyTitle").textContent = currentEntry.title;
-  $("#buySub").textContent = (currentEntry.datetime || currentEntry.date || "");
-  $("#buyAmt").textContent = "¥" + currentEntry.price;
-  $("#buyFileInfo").textContent = currentEntry.downloadNote || "文件";
-  $("#buyWechatId").textContent = SETTINGS.wechatId || "—";
-  $("#buyNote").textContent = SETTINGS.buyNote || "";
-  $("#buyNote").hidden = !SETTINGS.buyNote;
-  qrBox($("#buyWxBox"), SETTINGS.wechatQR, "微信收款码");
-  qrBox($("#buyAliBox"), SETTINGS.alipayQR, "支付宝收款码");
-  $("#buyModal").hidden = false;
-}
-function closeBuy(){ $("#buyModal").hidden = true; }
-$("#buyBtn").addEventListener("click", openBuy);
-$("#buyClose").addEventListener("click", closeBuy);
-$("#buyModal").addEventListener("click", e => { if(e.target === $("#buyModal")) closeBuy(); });
+/* ═════════ 下单 ═════════ */
+let ordEntry = null, ordQty = 1;
 
-$("#copyWechatBtn").addEventListener("click", () => {
+$("#orderBtn").addEventListener("click", () => {
+  const en = currentEntry;
+  if(!en || !(en.price > 0)) return;
+  if(en.stock === 0){ toast("已经售罄了"); return; }
+  if(!SIM.on()){ toast("店主还没开通站内交易，请私聊或走微信"); return; }
+  ordEntry = en; ordQty = 1;
+  $("#orderTitle").textContent = "下单 · " + en.title;
+  $("#orderSub").textContent = money(en.price) + " / 件" + (en.stock != null ? " · 剩 " + en.stock + " 件" : "");
+  $("#oContact").value = "";
+  $("#oNote").value = "";
+  refreshOrderQty();
+  $("#orderModal").hidden = false;
+});
+
+function refreshOrderQty(){
+  $("#oqVal").textContent = ordQty;
+  $("#oTotal").textContent = money(ordQty * ordEntry.price);
+}
+$("#oqMinus").addEventListener("click", () => { ordQty = Math.max(1, ordQty - 1); refreshOrderQty(); });
+$("#oqPlus").addEventListener("click", () => {
+  const max = ordEntry.stock != null ? ordEntry.stock : 99;
+  ordQty = Math.min(Math.max(1, max), ordQty + 1);
+  refreshOrderQty();
+});
+$("#orderClose").addEventListener("click", () => { $("#orderModal").hidden = true; });
+
+$("#oSubmit").addEventListener("click", async () => {
+  if(!ordEntry || !SIM.on()) return;
+  const orderId = "o" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const meta = {
+    orderId,
+    enId: ordEntry.id,
+    title: ordEntry.title,
+    qty: ordQty,
+    unit: ordEntry.price,
+    total: ordQty * ordEntry.price,
+    contact: $("#oContact").value.trim(),
+    note: $("#oNote").value.trim()
+  };
+  $("#oSubmit").disabled = true;
+  try{
+    await SIM.insert("messages", {
+      thread: deviceId(),
+      role: "visitor",
+      name: myName() || "访客",
+      kind: "order",
+      body: "订单：" + meta.title + " × " + meta.qty,
+      meta
+    });
+    $("#orderModal").hidden = true;
+    toast("订单已提交，等店主确认");
+    openThread(false);
+  }catch(e){
+    toast("提交失败，检查网络后重试");
+  }
+  $("#oSubmit").disabled = false;
+});
+
+/* ═════════ 私聊窗口 ═════════ */
+let curThread = null, curThreadAdmin = false, curThreadPeer = "", threadMsgs = [], pollTimer = null;
+
+function threadFallbackHTML(){
+  let h = '<div class="chat-off">';
+  if(SIM.on()){
+    h += "消息还在路上，稍等片刻再刷新。<br>";
+  } else {
+    h += "站内私聊还没开通。<br>可以先把店主微信加起来聊：<br>";
+  }
+  if(SETTINGS.wechatId){
+    h += '<div class="wechat-line" style="max-width:280px;margin:14px auto 0"><span>微信：<span class="w-id">' + esc(SETTINGS.wechatId) + '</span></span><button onclick="copyWechat()">复制</button></div>';
+  }
+  h += "</div>";
+  return h;
+}
+
+window.copyWechat = function(){
   const id = SETTINGS.wechatId || "";
   if(!id) return;
   const ta = document.createElement("textarea");
   ta.value = id; document.body.appendChild(ta); ta.select();
   try{ document.execCommand("copy"); toast("已复制"); } catch(e){ toast("请手动复制"); }
   document.body.removeChild(ta);
+};
+
+function openThread(admin){
+  if(admin){
+    curThreadAdmin = true;
+  } else {
+    curThreadAdmin = false;
+    curThread = deviceId();
+  }
+  $("#threadTitle").textContent = curThreadAdmin ? ("与 " + (curThreadPeer || "访客") + " 的对话") : "私聊店主";
+  $("#threadModal").hidden = false;
+  threadMsgs = [];
+  renderThread();
+  pullThread().then(renderThread);
+  clearInterval(pollTimer);
+  pollTimer = setInterval(() => { pullThread().then(renderThread); }, 7000);
+}
+
+function openThreadAsAdmin(tid, peer){
+  curThread = tid;
+  curThreadPeer = peer || "";
+  openThread(true);
+}
+
+function closeThread(){
+  clearInterval(pollTimer); pollTimer = null;
+  $("#threadModal").hidden = true;
+  curThread = null;
+}
+
+$("#threadClose").addEventListener("click", closeThread);
+$("#chatBtnEntry").addEventListener("click", () => { openThread(false); });
+
+async function pullThread(){
+  if(!SIM.on() || !curThread) return;
+  try{
+    const rows = await SIM.select("messages", "thread=eq." + encodeURIComponent(curThread) + "&order=id.asc&limit=300");
+    threadMsgs = rows || [];
+  }catch(e){}
+}
+
+function msgHTML(m){
+  const mine = curThreadAdmin ? (m.role === "admin") : (m.role !== "admin");
+  const meta = (m.t && String(m.t).slice(11,16)) || (m.created_at ? String(m.created_at).slice(11,16) : "");
+  let inner = "";
+  if(m.kind === "img"){
+    inner = '<img class="chat-img" src="' + m.body + '" alt="">';
+  } else if(m.kind === "file"){
+    const fn = (m.meta && m.meta.fname) || "文件";
+    inner = '<a class="chat-file" href="' + m.body + '" download="' + esc(fn) + '">📎 ' + esc(fn) + "（点击下载）</a>";
+  } else if(m.kind === "order"){
+    const o = m.meta || {};
+    let status = "等待店主确认";
+    const ev = threadMsgs.find(x => (x.kind === "confirm" || x.kind === "cancel") && x.meta && x.meta.orderId === o.orderId);
+    if(ev && ev.kind === "confirm") status = "已确认 · 待付款";
+    if(ev && ev.kind === "cancel") status = "已取消";
+    inner = '<div class="ocard"><div class="oc-title">订单：' + esc(o.title || "") + "</div>" +
+      '<div class="oc-line">数量 × ' + (o.qty || 1) + " · 单价 " + money(o.unit || 0) + " · 合计 " + money(o.total || 0) + "</div>" +
+      (o.contact ? '<div class="oc-line">联系方式：' + esc(o.contact) + "</div>" : "") +
+      (o.note ? '<div class="oc-line">备注：' + esc(o.note) + "</div>" : "") +
+      '<span class="oc-status">' + status + "</span>" +
+      (curThreadAdmin && status === "等待店主确认"
+        ? '<div class="oc-actions"><button class="btn" data-oconfirm="' + esc(o.orderId) + '">确认订单并发送收款码</button><button class="btn-line" data-ocancel="' + esc(o.orderId) + '">取消订单</button></div>'
+        : "") +
+      "</div>";
+  } else if(m.kind === "confirm"){
+    const o = m.meta || {};
+    inner = '<div class="ocard"><div class="oc-title">订单已确认 · 请付款 ' + money(o.amount || 0) + "</div>" +
+      '<div class="oc-line">扫下面任意一个码付款，付完把截图发在这扇窗口里。</div>';
+    if(o.wx || o.al){
+      inner += '<div class="qr-mini2">' +
+        (o.wx ? '<div class="qm2"><img src="' + o.wx + '" data-zoom="1" alt="微信收款码"><div>微信</div></div>' : "") +
+        (o.al ? '<div class="qm2"><img src="' + o.al + '" data-zoom="1" alt="支付宝收款码"><div>支付宝</div></div>' : "") +
+        "</div>";
+    }
+    inner += "</div>";
+  } else if(m.kind === "cancel"){
+    inner = '<div class="ocard"><div class="oc-title">订单已取消</div><div class="oc-line">' + esc((m.meta && m.meta.orderId) || "") + "</div></div>";
+  } else {
+    inner = '<div class="bubble">' + esc(m.body || "") + "</div>";
+  }
+  return '<div class="tmsg' + (mine ? " mine" : "") + '"><div class="tmeta">' + esc(m.name || "") + " · " + esc(meta) + "</div>" + inner + "</div>";
+}
+
+function renderThread(){
+  const body = $("#threadBody");
+  if(!SIM.on()){
+    body.innerHTML = threadFallbackHTML();
+    $("#threadFoot").innerHTML = "";
+    return;
+  }
+  body.innerHTML = threadMsgs.map(msgHTML).join("") || '<p style="color:var(--fg3);font-size:12.5px;text-align:center;padding:30px 0">还没有消息。打个招呼吧。</p>';
+  body.scrollTop = body.scrollHeight;
+  body.querySelectorAll("[data-zoom]").forEach(img => img.addEventListener("click", () => openLightbox(img.src)));
+  body.querySelectorAll(".chat-img").forEach(img => img.addEventListener("click", () => openLightbox(img.src)));
+  body.querySelectorAll("[data-oconfirm]").forEach(b => b.addEventListener("click", () => confirmOrder(b.dataset.oconfirm)));
+  body.querySelectorAll("[data-ocancel]").forEach(b => b.addEventListener("click", () => cancelOrder(b.dataset.ocancel)));
+  const foot = SETTINGS.wechatId
+    ? '<a onclick="document.getElementById(\'wechatFallback\').hidden = !document.getElementById(\'wechatFallback\').hidden">需要发大文件？走隐藏通道</a><span id="wechatFallback" hidden>　微信：' + esc(SETTINGS.wechatId) + '</span>'
+    : "";
+  $("#threadFoot").innerHTML = foot;
+}
+
+async function sendChat(kind, body, meta){
+  if(!curThread || !SIM.on()) return false;
+  try{
+    await SIM.insert("messages", {
+      thread: curThread,
+      role: curThreadAdmin ? "admin" : "visitor",
+      name: curThreadAdmin ? "店主" : (myName() || "访客"),
+      kind,
+      body: body || null,
+      meta: meta || null
+    });
+    await pullThread();
+    renderThread();
+    return true;
+  }catch(e){
+    toast("发送失败，检查网络或同步设置");
+    return false;
+  }
+}
+
+$("#chatSend").addEventListener("click", async () => {
+  const text = $("#chatText").value.trim();
+  if(!text) return;
+  const ok = await sendChat("text", text);
+  if(ok) $("#chatText").value = "";
 });
+
+$("#chatAttach").addEventListener("click", () => $("#chatFile").click());
+$("#chatFile").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if(!f) return;
+  if(f.type && f.type.indexOf("image/") === 0){
+    compressImage(f, data => {
+      if(!data){ toast("图片读取失败"); return; }
+      sendChat("img", data);
+    });
+  } else if(f.size > 1.5 * 1024 * 1024){
+    toast("文件太大（超过 1.5MB），请走隐藏微信通道发");
+  } else {
+    const r = new FileReader();
+    r.onload = () => sendChat("file", r.result, { fname: f.name, fsize: f.size });
+    r.readAsDataURL(f);
+  }
+});
+
+function compressImage(file, cb){
+  const img = new Image();
+  const url = URL.createObjectURL(file);
+  img.onload = () => {
+    const max = 1000;
+    let w = img.width, h = img.height;
+    const s = Math.min(1, max / Math.max(w, h));
+    w = Math.round(w * s); h = Math.round(h * s);
+    const cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    cv.getContext("2d").drawImage(img, 0, 0, w, h);
+    URL.revokeObjectURL(url);
+    cb(cv.toDataURL("image/jpeg", 0.82));
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); cb(null); };
+  img.src = url;
+}
+
+/* 店主确认 / 取消订单 */
+async function confirmOrder(orderId){
+  const m = threadMsgs.find(x => x.kind === "order" && x.meta && x.meta.orderId === orderId);
+  if(!m) return;
+  const o = m.meta;
+  const en = ENTRIES.find(x => x.id === o.enId);
+  if(en && en.stock != null && en.stock > 0){
+    en.stock = Math.max(0, en.stock - Number(o.qty || 1));
+    saveLocal();
+  }
+  const ok = await sendChat("confirm", null, {
+    orderId,
+    amount: o.total || 0,
+    wx: SETTINGS.wechatQR || null,
+    al: SETTINGS.alipayQR || null
+  });
+  if(ok){
+    toast("已确认，收款码已发给对方");
+    try{ if(GH.token) setTimeout(() => $("#btnPublish").click(), 400); }catch(e){}
+  }
+}
+
+async function cancelOrder(orderId){
+  const ok = await sendChat("cancel", null, { orderId });
+  if(ok) toast("已取消");
+}
 
 /* ═════════ 内容保护 ═════════ */
 const insideProtected = el => el && el.closest && el.closest(".protected");
@@ -1022,7 +1449,7 @@ document.addEventListener("keydown", e => {
   if((e.ctrlKey || e.metaKey) && (e.key === "s" || e.key === "p")){ e.preventDefault(); }
 });
 
-/* ═════════ 管理员验证：口令 / 指纹·面容 / 本设备免密 ═════════ */
+/* ═════════ 管理员验证 ═════════ */
 const nativeBio = () => {
   try{ return !!(window.SpaceT && SpaceT.hasBiometric && SpaceT.hasBiometric()); }catch(e){ return false; }
 };
@@ -1050,8 +1477,7 @@ function openAuthModal(){
   $("#bioBtn").style.display = showBtn ? "block" : "none";
   const hint = $("#bioHint");
   if(showBtn){
-    hint.hidden = true;
-    hint.textContent = "";
+    hint.hidden = true; hint.textContent = "";
   } else {
     let msg;
     if(hasBridge){
@@ -1174,6 +1600,71 @@ $("#savePayBtn").addEventListener("click", () => {
   toast("已保存");
 });
 
+/* ═════════ 管理：同步服务 ═════════ */
+$("#sqlText").value = SQL_TEXT;
+$("#admSyncUrl").value = "";
+$("#admSyncKey").value = "";
+
+$("#saveSync").addEventListener("click", () => {
+  SETTINGS.syncUrl = $("#admSyncUrl").value.trim();
+  SETTINGS.syncKey = $("#admSyncKey").value.trim();
+  saveLocal();
+  toast("已保存，记得发布到线上");
+});
+
+$("#testSync").addEventListener("click", async () => {
+  const el = $("#syncStatus");
+  el.textContent = "测试中…";
+  const u = $("#admSyncUrl").value.trim(), k = $("#admSyncKey").value.trim();
+  if(!u || !k){ el.textContent = "先填地址和公钥"; return; }
+  try{
+    const r = await fetch(u.replace(/\/+$/, "") + "/rest/v1/messages?select=id&limit=1", {
+      headers: { "apikey": k, "Authorization": "Bearer " + k }
+    });
+    if(r.ok){ el.textContent = "连接成功 ✓"; }
+    else if(r.status === 404){ el.textContent = "连上了，但 messages 表不存在：先在 SQL Editor 里执行建表语句"; }
+    else { el.textContent = "失败：HTTP " + r.status + "（检查地址和公钥）"; }
+  }catch(e){
+    el.textContent = "失败：网络不通或地址不对";
+  }
+});
+
+/* ═════════ 管理：订单与对话 ═════════ */
+async function loadAdminThreads(){
+  const box = $("#admThreads");
+  if(!SIM.on()){
+    box.innerHTML = '<p style="color:var(--fg3);font-size:12.5px">同步服务还没配置：先在上面填好 Supabase 参数并发布。</p>';
+    return;
+  }
+  box.innerHTML = '<p style="color:var(--fg3);font-size:12.5px">读取中…</p>';
+  try{
+    const rows = await SIM.select("messages", "order=id.desc&limit=300");
+    const map = {};
+    (rows || []).forEach(r => {
+      if(!map[r.thread]){
+        map[r.thread] = { tid: r.thread, name: r.name, last: r, orders: 0 };
+      }
+      if(r.kind === "order") map[r.thread].orders++;
+    });
+    const list = Object.values(map);
+    box.innerHTML = "";
+    if(list.length === 0){ box.innerHTML = '<p style="color:var(--fg3);font-size:12.5px">还没有对话。</p>'; return; }
+    list.forEach(t => {
+      const row = document.createElement("div");
+      row.className = "adm-thread";
+      const preview = t.last.kind === "text" ? (t.last.body || "") : (t.last.kind === "order" ? "【订单】" + ((t.last.meta && t.last.meta.title) || "") : "【" + t.last.kind + "】");
+      row.innerHTML = '<div><div>' + esc(t.name || "访客") + (t.orders ? ' <span class="tagchip">订单 ' + t.orders + "</span>" : "") + '</div>' +
+        '<div class="at-sub">' + esc(String(preview).slice(0, 40)) + "</div></div>" +
+        '<div class="at-sub">' + esc(String(t.last.created_at || "").replace("T", " ").slice(0, 16)) + "</div>";
+      row.addEventListener("click", () => openThreadAsAdmin(t.tid, t.name));
+      box.appendChild(row);
+    });
+  }catch(e){
+    box.innerHTML = '<p style="color:var(--fg3);font-size:12.5px">读取失败：检查同步服务设置</p>';
+  }
+}
+$("#loadThreadsBtn").addEventListener("click", loadAdminThreads);
+
 /* ═════════ 管理：内容 ═════════ */
 function renderAdmin(){
   $("#admPass").value = SETTINGS.pass;
@@ -1182,6 +1673,8 @@ function renderAdmin(){
   $("#admGateA").value = SETTINGS.gateAnswer || "";
   $("#admWechatId").value = SETTINGS.wechatId;
   $("#admBuyNote").value = SETTINGS.buyNote;
+  $("#admSyncUrl").value = SETTINGS.syncUrl || "";
+  $("#admSyncKey").value = SETTINGS.syncKey || "";
   $("#ghUser").value = GH.user;
   $("#ghRepo").value = GH.repo;
   $("#ghBranch").value = GH.branch;
@@ -1196,7 +1689,8 @@ function renderAdmin(){
   sortedEntries().forEach(en => {
     const row = document.createElement("div");
     row.className = "adm-entry";
-    const sub = (en.datetime || en.date || "") + " · " + esc(en.city || "") + " · " + (en.kind === "article" ? "文章" : "作品") + " · " + (en.price > 0 ? "¥" + en.price : "不标价");
+    const stockTxt = en.stock == null ? "不限量" : ("库存 " + en.stock);
+    const sub = (en.datetime || en.date || "") + " · " + esc(en.city || "") + " · " + (en.kind === "article" ? "文章" : "作品") + " · " + (en.price > 0 ? "¥" + en.price : "不标价") + " · " + stockTxt;
     row.innerHTML =
       '<div class="ae-main"><div class="ae-title">' + esc(en.title) + (en.pinned ? ' <span class="tagchip pinchip">置顶</span>' : "") + '</div>' +
       '<div class="ae-sub">' + sub + '</div></div>' +
@@ -1238,6 +1732,7 @@ function openEdit(id){
   $("#fKind").value = en ? en.kind : "article";
   $("#fTags").value = en ? (en.tags || []).join("、") : "";
   $("#fPrice").value = en && en.price > 0 ? en.price : "";
+  $("#fStock").value = en && en.stock != null ? en.stock : "";
   $("#fWhen").value = en && en.datetime ? en.datetime.replace(" ", "T") : nowStr().replace(" ", "T");
   $("#fCity").value = en ? (en.city || "") : "";
   $("#fPin").checked = en ? !!en.pinned : false;
@@ -1280,12 +1775,16 @@ $("#editSave").addEventListener("click", () => {
   const priceRaw = $("#fPrice").value.trim();
   const price = priceRaw === "" ? null : Number(priceRaw);
   if(price !== null && !(price >= 0)){ toast("价格填一个数字，或留空"); return; }
+  const stockRaw = $("#fStock").value.trim();
+  const stock = stockRaw === "" ? null : Math.max(0, parseInt(stockRaw, 10));
+  if(stock !== null && isNaN(stock)){ toast("库存填一个整数，或留空"); return; }
   const kind = $("#fKind").value;
   const whenVal = $("#fWhen").value;
   const datetime = whenVal ? whenVal.replace("T", " ") : nowStr();
   const base = {
     title, kind,
     price: price === 0 ? null : price,
+    stock,
     datetime,
     date: datetime.slice(0, 10).replace(/-/g, "."),
     city: $("#fCity").value.trim(),
@@ -1338,10 +1837,16 @@ $("#diarySave").addEventListener("click", () => {
 /* ═════════ 导出 / 导入 ═════════ */
 $("#btnExport").addEventListener("click", () => {
   const data = {
-    settings: { pass: SETTINGS.pass, adminPass: SETTINGS.adminPass, gateQuestion: SETTINGS.gateQuestion, gateAnswer: SETTINGS.gateAnswer, wechatId: SETTINGS.wechatId, buyNote: SETTINGS.buyNote, hasWechatQR: !!SETTINGS.wechatQR, hasAlipayQR: !!SETTINGS.alipayQR },
+    settings: {
+      pass: SETTINGS.pass, adminPass: SETTINGS.adminPass,
+      gateQuestion: SETTINGS.gateQuestion, gateAnswer: SETTINGS.gateAnswer,
+      wechatId: SETTINGS.wechatId, buyNote: SETTINGS.buyNote,
+      syncUrl: SETTINGS.syncUrl, syncKey: null,
+      hasWechatQR: !!SETTINGS.wechatQR, hasAlipayQR: !!SETTINGS.alipayQR
+    },
     entries: ENTRIES.map(en => ({
       kind: en.kind, title: en.title, datetime: en.datetime, city: en.city,
-      tags: en.tags, price: en.price, pinned: en.pinned, video: en.video,
+      tags: en.tags, price: en.price, stock: en.stock, pinned: en.pinned, video: en.video,
       downloadNote: en.downloadNote, body: en.body,
       imageCount: en.images ? en.images.length : 0
     }))
@@ -1357,7 +1862,7 @@ $("#btnImport").addEventListener("click", () => {
   if(!data || typeof data !== "object"){ toast("数据格式不对"); return; }
   if(data.settings && typeof data.settings === "object"){
     const s = data.settings;
-    ["pass","adminPass","gateQuestion","gateAnswer","wechatId","buyNote"].forEach(k => {
+    ["pass","adminPass","gateQuestion","gateAnswer","wechatId","buyNote","syncUrl"].forEach(k => {
       if(typeof s[k] === "string") SETTINGS[k] = s[k];
     });
   }
@@ -1371,6 +1876,7 @@ $("#btnImport").addEventListener("click", () => {
       city: en.city || "",
       tags: Array.isArray(en.tags) ? en.tags : [],
       price: Number(en.price) > 0 ? Number(en.price) : null,
+      stock: en.stock == null ? null : Math.max(0, parseInt(en.stock, 10) || 0),
       pinned: !!en.pinned,
       video: en.video || "",
       downloadNote: en.downloadNote || "",
@@ -1446,13 +1952,17 @@ $("#copyExport").addEventListener("click", () => {
   t.setAttribute("readonly", "");
 });
 
-/* ═════════ 返回键（APP 调用）：逐层退出 ═════════ */
+/* ═════════ 返回键（APP 调用） ═════════ */
 window.appBack = function(){
   try{
     if(!$("#lightbox").hidden){ $("#lightbox").hidden = true; return true; }
-    const modals = ["#buyModal","#authModal","#editModal","#exportModal","#checkinModal"];
+    const modals = ["#threadModal","#orderModal","#authModal","#editModal","#exportModal","#checkinModal"];
     for(const m of modals){
-      if(!$(m).hidden){ $(m).hidden = true; return true; }
+      if(!$(m).hidden){
+        if(m === "#threadModal"){ closeThread(); }
+        else { $(m).hidden = true; }
+        return true;
+      }
     }
     if(!$("#view-entry").hidden || !$("#view-admin").hidden){ show("home"); return true; }
     return false;
@@ -1462,9 +1972,13 @@ window.appBack = function(){
 document.addEventListener("keydown", e => {
   if(e.key === "Escape"){
     if(!$("#lightbox").hidden){ $("#lightbox").hidden = true; return; }
-    const modals = ["#buyModal","#authModal","#editModal","#exportModal","#checkinModal"];
+    const modals = ["#threadModal","#orderModal","#authModal","#editModal","#exportModal","#checkinModal"];
     for(const m of modals){
-      if(!$(m).hidden){ $(m).hidden = true; return; }
+      if(!$(m).hidden){
+        if(m === "#threadModal"){ closeThread(); }
+        else { $(m).hidden = true; }
+        return;
+      }
     }
   }
 });
