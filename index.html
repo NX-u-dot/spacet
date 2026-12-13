@@ -1605,9 +1605,18 @@ $("#sqlText").value = SQL_TEXT;
 $("#admSyncUrl").value = "";
 $("#admSyncKey").value = "";
 
+function cleanUrl(v){
+  v = String(v || "").trim().replace(/["'\s]/g, "");
+  v = v.replace(/\/+$/, "");
+  if(v && !/^https?:\/\//i.test(v)) v = "https://" + v;
+  return v;
+}
+function cleanKey(v){
+  return String(v || "").replace(/[\s"']/g, "");
+}
 $("#saveSync").addEventListener("click", () => {
-  SETTINGS.syncUrl = $("#admSyncUrl").value.trim();
-  SETTINGS.syncKey = $("#admSyncKey").value.trim();
+  SETTINGS.syncUrl = cleanUrl($("#admSyncUrl").value);
+  SETTINGS.syncKey = cleanKey($("#admSyncKey").value);
   saveLocal();
   toast("已保存，记得发布到线上");
 });
@@ -1615,17 +1624,26 @@ $("#saveSync").addEventListener("click", () => {
 $("#testSync").addEventListener("click", async () => {
   const el = $("#syncStatus");
   el.textContent = "测试中…";
-  const u = $("#admSyncUrl").value.trim(), k = $("#admSyncKey").value.trim();
+  const u = cleanUrl($("#admSyncUrl").value), k = cleanKey($("#admSyncKey").value);
   if(!u || !k){ el.textContent = "先填地址和公钥"; return; }
+  const mask = k.slice(0, 12) + "…（共 " + k.length + " 位）";
   try{
-    const r = await fetch(u.replace(/\/+$/, "") + "/rest/v1/messages?select=id&limit=1", {
+    const r = await fetch(u + "/rest/v1/messages?select=id&limit=1", {
       headers: { "apikey": k, "Authorization": "Bearer " + k }
     });
-    if(r.ok){ el.textContent = "连接成功 ✓"; }
-    else if(r.status === 404){ el.textContent = "连上了，但 messages 表不存在：先在 SQL Editor 里执行建表语句"; }
-    else { el.textContent = "失败：HTTP " + r.status + "（检查地址和公钥）"; }
+    if(r.ok){
+      el.textContent = "连接成功 ✓ 地址：" + u + " · 公钥：" + mask;
+    } else if(r.status === 401){
+      el.textContent = "公钥不对（401）：请到 Project Settings → API 复制 anon public 那一整串（eyJ 开头，通常 200 位以上），粘贴时不要带空格、引号或中文标签。当前读到：" + mask;
+    } else if(r.status === 404){
+      el.textContent = "连上了，但 messages 表不存在：先在 SQL Editor 里执行建表语句";
+    } else if(r.status === 403){
+      el.textContent = "连上了但被拒绝（403）：检查 messages 表的 RLS 策略是否执行成功";
+    } else {
+      el.textContent = "失败：HTTP " + r.status + "。地址：" + u + " · 公钥：" + mask;
+    }
   }catch(e){
-    el.textContent = "失败：网络不通或地址不对";
+    el.textContent = "失败：网络不通或地址不对（当前地址：" + u + "）";
   }
 });
 
