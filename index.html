@@ -485,6 +485,10 @@
         <div class="field"><label>PayPal（外国人付款：paypal.me 链接或 PayPal 邮箱）</label><input type="text" id="admPaypal" placeholder="paypal.me/yourname"></div>
       </div>
       <div class="field">
+        <label>其他付款方式（可选：速汇金、境外汇款 SWIFT 信息等，原样显示给买家）</label>
+        <textarea id="admPayOther" rows="2" placeholder="例如：国外买家也可用速汇金汇至 姓名/城市，凭身份证到招商银行网点取款。"></textarea>
+      </div>
+      <div class="field">
         <label>交易说明</label>
         <textarea id="admBuyNote" rows="2"></textarea>
       </div>
@@ -790,6 +794,7 @@ if(SETTINGS.bankCard == null) SETTINGS.bankCard = "";
 if(SETTINGS.bankHolder == null) SETTINGS.bankHolder = "";
 if(SETTINGS.bankName == null) SETTINGS.bankName = "";
 if(SETTINGS.paypal == null) SETTINGS.paypal = "";
+if(SETTINGS.payOther == null) SETTINGS.payOther = "";
 ENTRIES.forEach(e => { if(e.stock === undefined) e.stock = null; });
 
 /* ═════════ 本机持久化 ═════════ */
@@ -1351,7 +1356,10 @@ function msgHTML(m){
       }
       inner += '<div class="oc-line" style="font-size:11.5px;color:var(--fg3)">国外买家外币付款：按当日汇率折算，金额拿不准就在这里问我。</div>';
     }
-    if(!o.wx && !o.al && !(o.bank && o.bank.card) && !o.paypal){
+    if(o.payOther){
+      inner += '<div class="oc-line" style="margin-top:10px;line-height:1.9">' + esc(o.payOther).replace(/\n/g, "<br>") + "</div>";
+    }
+    if(!o.wx && !o.al && !(o.bank && o.bank.card) && !o.paypal && !o.payOther){
       inner += '<div class="oc-line" style="color:#a44;margin-top:6px">店主还没配置收款方式，请先私聊沟通。</div>';
     }
     inner += "</div>";
@@ -1473,6 +1481,9 @@ async function confirmOrder(orderId){
   }
   if(SETTINGS.paypal){
     confirmMeta.paypal = SETTINGS.paypal;
+  }
+  if(SETTINGS.payOther){
+    confirmMeta.payOther = SETTINGS.payOther;
   }
   const ok = await sendChat("confirm", null, confirmMeta);
   if(ok){
@@ -1647,6 +1658,7 @@ $("#savePayBtn").addEventListener("click", () => {
   SETTINGS.bankHolder = $("#admBankHolder").value.trim();
   SETTINGS.bankName = $("#admBankName").value.trim();
   SETTINGS.paypal = $("#admPaypal").value.trim();
+  SETTINGS.payOther = $("#admPayOther").value.trim();
   saveLocal();
   toast("已保存");
 });
@@ -1754,6 +1766,7 @@ function renderAdmin(){
   $("#admBankHolder").value = SETTINGS.bankHolder || "";
   $("#admBankName").value = SETTINGS.bankName || "";
   $("#admPaypal").value = SETTINGS.paypal || "";
+  $("#admPayOther").value = SETTINGS.payOther || "";
   $("#admSyncUrl").value = SETTINGS.syncUrl || "";
   $("#admSyncKey").value = SETTINGS.syncKey || "";
   $("#ghUser").value = GH.user;
@@ -1943,7 +1956,7 @@ $("#btnImport").addEventListener("click", () => {
   if(!data || typeof data !== "object"){ toast("数据格式不对"); return; }
   if(data.settings && typeof data.settings === "object"){
     const s = data.settings;
-    ["pass","adminPass","gateQuestion","gateAnswer","wechatId","buyNote","syncUrl","bankCard","bankHolder","bankName","paypal"].forEach(k => {
+    ["pass","adminPass","gateQuestion","gateAnswer","wechatId","buyNote","syncUrl","bankCard","bankHolder","bankName","paypal","payOther"].forEach(k => {
       if(typeof s[k] === "string") SETTINGS[k] = s[k];
     });
   }
@@ -2009,6 +2022,7 @@ $("#btnPublish").addEventListener("click", async () => {
     delete pubSettings.bankHolder;
     delete pubSettings.bankName;
     delete pubSettings.paypal;
+    delete pubSettings.payOther;
     const dataSrc = "\nlet SETTINGS = " + ser(pubSettings) + ";\nlet ENTRIES = " + ser(ENTRIES) + ";\nlet COMMENTS = " + ser(COMMENTS) + ";\n";
     html = html.slice(0, s + START.length) + dataSrc + html.slice(e2);
     pubStatus("上传到 GitHub…");
