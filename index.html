@@ -323,6 +323,10 @@
         </div>
         <button class="btn-line" id="savePassBtn">保存</button>
       </div>
+      <div class="adm-row" style="margin-top:12px">
+        <button class="btn-line" id="bindBioBtn" style="display:none">绑定指纹 / 面容快捷解锁</button>
+        <button class="btn-line" id="clearTrustBtn">清除本机快捷进入</button>
+      </div>
     </div>
 
     <div class="adm-sec">
@@ -445,6 +449,10 @@
       <button type="submit" class="btn" style="padding:9px 18px;font-size:13px">进入</button>
     </form>
     <div class="g-err" id="authErr"></div>
+    <button class="btn-line" id="bioBtn" style="width:100%;margin-top:10px;display:none">指纹 / 面容解锁</button>
+    <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fg3);margin-top:14px;cursor:pointer">
+      <input type="checkbox" id="trustChk"> 本设备免输口令（下次直接进入）
+    </label>
   </div>
 </div>
 
@@ -537,9 +545,30 @@ const W5 = svgURL(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480"
 
 /* 数据 */
 /*__DATA_START__*/
-let SETTINGS = {"pass":"space2026","adminPass":"admin2026","wechatId":"spacet-demo","wechatQR":null,"alipayQR":null,"buyNote":""};
-let ENTRIES = [{"id":"e1","kind":"article","title":"论一件衣服的耐心","date":"2026.11.20","tags":["随笔"],"price":6,"downloadNote":"文档 · 4 页","body":"一件衣服从布料到合身，中间隔着几十个小时的安静。\n裁的时候不能急，剪刀一走偏，布就记住这个错误了。缝的时候不能停，针脚一断，气就散了。熨的时候手要稳，蒸汽升起来的那一下，布料的脾气才慢慢服帖。\n我常常在想，人穿在身上的其实不是布料，是时间。机器一天能车几百件，可几百件里没有一件记得住是谁的手。手作慢，慢在每一处都有人在场。\n所以衣服旧了我不太舍得扔。领口松了，是它替我记住了太多低头的时刻；袖口磨白了，是桌子、是方向盘、是无数个伏案的下午。\n一件衣服的耐心，说到底是穿它的人的耐心。"},{"id":"e2","kind":"article","title":"在缝纫机前想的事","date":"2026.10.02","tags":["随笔"],"price":8,"downloadNote":"文档 · 5 页","body":"深夜的缝纫机声像一种白噪音，把所有想不通的事都推远了。\n白天的问题都很尖锐：这个系列到底成不成立，这条线要不要改，别人会怎么看。到了晚上踩着踏板，问题就钝了，变成布面上一条匀速的线。线不会反驳你，它只是往前走。\n我后来发现，很多答案不是想出来的，是缝出来的。手在忙的时候，脑子反而安静；脑子安静了，东西自己会浮上来。\n所以如果你也有想不通的事，不一定要坐着想。找一件需要手的活，把它做完。答案常常在最后一针那里等你。"},{"id":"e3","kind":"work","title":"亚麻系列 · 手稿三帧","date":"2026.11.02","tags":["手稿"],"price":26,"downloadNote":"PNG · 3 张","images":["data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20480%22%3E%3Crect%20width%3D%22640%22%20height%3D%22480%22%20fill%3D%22%23f2f2f2%22%2F%3E%3Cg%20stroke%3D%22%23c9c9c9%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M0%2060%20H640%20M0%20120%20H640%20M0%20180%20H640%20M0%20240%20H640%20M0%20300%20H640%20M0%20360%20H640%20M0%20420%20H640%22%2F%3E%3Cpath%20d%3D%22M60%200%20V480%20M120%200%20V480%20M180%200%20V480%20M240%200%20V480%20M300%200%20V480%20M360%200%20V480%20M420%200%20V480%20M480%200%20V480%20M540%200%20V480%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M120%20340%20C200%20240%20260%20300%20330%20210%20C390%20135%20460%20170%20520%20120%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%2224%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M150%20390%20C230%20300%20300%20330%20380%20250%22%20fill%3D%22none%22%20stroke%3D%22%23999%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%22420%22%20y%3D%22330%22%20width%3D%22140%22%20height%3D%2290%22%20fill%3D%22%23111%22%2F%3E%3C%2Fsvg%3E","data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20480%22%3E%3Crect%20width%3D%22640%22%20height%3D%22480%22%20fill%3D%22%23ececec%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%221.6%22%3E%3Cpath%20d%3D%22M40%20400%20Q160%20120%20320%20260%20T600%20160%22%2F%3E%3Cpath%20d%3D%22M40%20430%20Q180%20180%20340%20300%20T600%20210%22%2F%3E%3Cpath%20d%3D%22M60%20370%20Q170%2090%20330%20230%20T590%20120%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22150%22%20r%3D%2246%22%20fill%3D%22%23bdbdbd%22%2F%3E%3Ccircle%20cx%3D%22470%22%20cy%3D%22330%22%20r%3D%2270%22%20fill%3D%22none%22%20stroke%3D%22%23777%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E","data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20480%22%3E%3Crect%20width%3D%22640%22%20height%3D%22480%22%20fill%3D%22%23161616%22%2F%3E%3Cg%20fill%3D%22%23f2f2f2%22%3E%3Cpolygon%20points%3D%2290%2C390%20210%2C120%20330%2C390%22%2F%3E%3Cpolygon%20points%3D%22250%2C390%20370%2C160%20490%2C390%22%20opacity%3D%22.4%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%22440%22%20y%3D%2290%22%20width%3D%22110%22%20height%3D%22110%22%20transform%3D%22rotate(12%20495%20145)%22%20fill%3D%22%238f8f8f%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22110%22%20r%3D%2234%22%20fill%3D%22%233a3a3a%22%2F%3E%3C%2Fsvg%3E"]},{"id":"e4","kind":"work","title":"靛蓝染样 · 试片记录","date":"2026.10.18","tags":["染色"],"price":18,"downloadNote":"PNG · 2 张","images":["data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20480%22%3E%3Crect%20width%3D%22640%22%20height%3D%22480%22%20fill%3D%22%23e9e9e9%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%221.2%22%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22180%22%20r%3D%2270%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22180%22%20r%3D%2246%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22180%22%20r%3D%2224%22%2F%3E%3Ccircle%20cx%3D%22440%22%20cy%3D%22300%22%20r%3D%2290%22%2F%3E%3Ccircle%20cx%3D%22440%22%20cy%3D%22300%22%20r%3D%2260%22%2F%3E%3Ccircle%20cx%3D%22440%22%20cy%3D%22300%22%20r%3D%2232%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22180%22%20r%3D%227%22%20fill%3D%22%23111%22%2F%3E%3Ccircle%20cx%3D%22440%22%20cy%3D%22300%22%20r%3D%229%22%20fill%3D%22%23111%22%2F%3E%3Cpath%20d%3D%22M0%20420%20Q160%20360%20320%20410%20T640%20380%22%20fill%3D%22none%22%20stroke%3D%22%239a9a9a%22%20stroke-width%3D%2212%22%2F%3E%3C%2Fsvg%3E","data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20480%22%3E%3Crect%20width%3D%22640%22%20height%3D%22480%22%20fill%3D%22%23111%22%2F%3E%3Cg%20stroke%3D%22%232e2e2e%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M0%2080%20H640%20M0%20160%20H640%20M0%20240%20H640%20M0%20320%20H640%20M0%20400%20H640%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ededed%22%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%22130%22%20r%3D%2226%22%2F%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%22200%22%20r%3D%2240%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22300%22%20r%3D%2234%22%2F%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22120%22%20r%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%22240%22%20r%3D%2252%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22150%22%20r%3D%2222%22%2F%3E%3Ccircle%20cx%3D%22500%22%20cy%3D%22360%22%20r%3D%2238%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22380%22%20r%3D%2224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"]}];
-let COMMENTS = {"e1":[{"name":"阿鹿","text":"读到最后一句突然安静了。","date":"11-21"}],"e3":[{"name":"阿鹿","text":"第二帧的褶子太好看了。","date":"11-02"}]};
+let SETTINGS = {
+  pass: "space2026",
+  adminPass: "admin2026",
+  wechatId: "spacet-demo",
+  wechatQR: null,
+  alipayQR: null,
+  buyNote: ""
+};
+
+let ENTRIES = [
+  { id:"e1", kind:"article", title:"论一件衣服的耐心", date:"2026.11.20", tags:["随笔"], price:6, downloadNote:"文档 · 4 页",
+    body:"一件衣服从布料到合身，中间隔着几十个小时的安静。\n裁的时候不能急，剪刀一走偏，布就记住这个错误了。缝的时候不能停，针脚一断，气就散了。熨的时候手要稳，蒸汽升起来的那一下，布料的脾气才慢慢服帖。\n我常常在想，人穿在身上的其实不是布料，是时间。机器一天能车几百件，可几百件里没有一件记得住是谁的手。手作慢，慢在每一处都有人在场。\n所以衣服旧了我不太舍得扔。领口松了，是它替我记住了太多低头的时刻；袖口磨白了，是桌子、是方向盘、是无数个伏案的下午。\n一件衣服的耐心，说到底是穿它的人的耐心。" },
+  { id:"e2", kind:"article", title:"在缝纫机前想的事", date:"2026.10.02", tags:["随笔"], price:8, downloadNote:"文档 · 5 页",
+    body:"深夜的缝纫机声像一种白噪音，把所有想不通的事都推远了。\n白天的问题都很尖锐：这个系列到底成不成立，这条线要不要改，别人会怎么看。到了晚上踩着踏板，问题就钝了，变成布面上一条匀速的线。线不会反驳你，它只是往前走。\n我后来发现，很多答案不是想出来的，是缝出来的。手在忙的时候，脑子反而安静；脑子安静了，东西自己会浮上来。\n所以如果你也有想不通的事，不一定要坐着想。找一件需要手的活，把它做完。答案常常在最后一针那里等你。" },
+  { id:"e3", kind:"work", title:"亚麻系列 · 手稿三帧", date:"2026.11.02", tags:["手稿"], price:26, downloadNote:"PNG · 3 张",
+    images:[W1, W2, W3] },
+  { id:"e4", kind:"work", title:"靛蓝染样 · 试片记录", date:"2026.10.18", tags:["染色"], price:18, downloadNote:"PNG · 2 张",
+    images:[W4, W5] }
+];
+
+let COMMENTS = {
+  e1: [ { name:"阿鹿", text:"读到最后一句突然安静了。", date:"11-21" } ],
+  e3: [ { name:"阿鹿", text:"第二帧的褶子太好看了。", date:"11-02" } ]
+};
 /*__DATA_END__*/
 
 /* ═════════ 本机持久化：修改保存在这台设备上，杀后台/刷新都不丢 ═════════ */
@@ -734,26 +763,99 @@ document.addEventListener("keydown", e => {
   if((e.ctrlKey || e.metaKey) && (e.key === "s" || e.key === "p")){ e.preventDefault(); }
 });
 
-/* 管理员验证 */
-$("#navAdmin").addEventListener("click", () => {
-  if(adminAuthed){ renderAdmin(); show("admin"); return; }
+/* ═════════ 管理员验证：口令 / 指纹·面容 / 本设备免密 ═════════ */
+const TRUST_KEY = "spacet_trust_v1";
+const BIO_KEY = "spacet_bio_v1";
+
+const nativeBio = () => {
+  try{ return !!(window.SpaceT && SpaceT.hasBiometric && SpaceT.hasBiometric()); }catch(e){ return false; }
+};
+const webBio = () => (typeof window.PublicKeyCredential !== "undefined") && window.isSecureContext;
+const b64u = buf => { const b = new Uint8Array(buf); let s = ""; for(let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); };
+const unb64u = s => { const bin = atob(s); const u = new Uint8Array(bin.length); for(let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; };
+
+function enterAdmin(){
+  adminAuthed = true;
+  $("#authModal").hidden = true;
+  renderAdmin(); show("admin");
+}
+
+function openAuthModal(){
   $("#authInput").value = "";
   $("#authErr").textContent = "";
+  let hasBioKey = false;
+  try{ hasBioKey = !!localStorage.getItem(BIO_KEY); }catch(e){}
+  $("#bioBtn").style.display = (nativeBio() || (webBio() && hasBioKey)) ? "block" : "none";
   $("#authModal").hidden = false;
   setTimeout(() => $("#authInput").focus(), 50);
+}
+
+$("#navAdmin").addEventListener("click", () => {
+  if(adminAuthed){ renderAdmin(); show("admin"); return; }
+  try{
+    if(localStorage.getItem(TRUST_KEY) === "1"){ enterAdmin(); return; }
+  }catch(e){}
+  openAuthModal();
 });
 $("#authClose").addEventListener("click", () => { $("#authModal").hidden = true; });
+
 $("#authForm").addEventListener("submit", e => {
   e.preventDefault();
   if($("#authInput").value.trim() === SETTINGS.adminPass){
-    adminAuthed = true;
-    $("#authModal").hidden = true;
-    renderAdmin(); show("admin");
+    try{
+      if($("#trustChk").checked){ localStorage.setItem(TRUST_KEY, "1"); }
+      else { localStorage.removeItem(TRUST_KEY); }
+    }catch(e2){}
+    $("#trustChk").checked = false;
+    enterAdmin();
   } else {
     $("#authErr").textContent = "口令错误";
     const m = $("#authForm");
     m.classList.remove("shake"); void m.offsetWidth; m.classList.add("shake");
   }
+});
+
+/* 指纹 / 面容解锁 */
+$("#bioBtn").addEventListener("click", () => {
+  if(nativeBio()){
+    window.onBioResult = ok => {
+      window.onBioResult = null;
+      if(ok){ enterAdmin(); } else { toast("未通过验证"); }
+    };
+    try{ SpaceT.requestBiometric(); }catch(e){ toast("指纹暂不可用，请输口令"); }
+    return;
+  }
+  if(webBio() && localStorage.getItem(BIO_KEY)){
+    navigator.credentials.get({ publicKey: {
+      challenge: crypto.getRandomValues(new Uint8Array(32)),
+      allowCredentials: [{ type: "public-key", id: unb64u(localStorage.getItem(BIO_KEY)) }],
+      userVerification: "required",
+      timeout: 60000
+    }}).then(() => enterAdmin()).catch(() => toast("未通过验证"));
+    return;
+  }
+  toast("此设备暂不支持，请输口令");
+});
+
+$("#bindBioBtn").addEventListener("click", async () => {
+  if(nativeBio()){ toast("APP 里直接点「指纹解锁」即可，无需绑定"); return; }
+  if(!webBio()){ toast("此设备不支持指纹绑定"); return; }
+  try{
+    const cred = await navigator.credentials.create({ publicKey: {
+      challenge: crypto.getRandomValues(new Uint8Array(32)),
+      rp: { name: "spaceT", id: location.hostname },
+      user: { id: crypto.getRandomValues(new Uint8Array(16)), name: "admin", displayName: "管理员" },
+      pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+      authenticatorSelection: { userVerification: "required" },
+      timeout: 60000
+    }});
+    if(cred && cred.rawId){ localStorage.setItem(BIO_KEY, b64u(cred.rawId)); toast("已绑定"); }
+  }catch(e){ toast("绑定失败或已取消"); }
+});
+
+$("#clearTrustBtn").addEventListener("click", () => {
+  try{ localStorage.removeItem(TRUST_KEY); localStorage.removeItem(BIO_KEY); }catch(e){}
+  toast("已清除本机快捷进入");
 });
 
 /* 管理：口令 */
@@ -797,6 +899,8 @@ function renderAdmin(){
   $("#ghRepo").value = GH.repo;
   $("#ghBranch").value = GH.branch;
   $("#ghToken").value = GH.token;
+  const bindBtn = $("#bindBioBtn");
+  if(bindBtn) bindBtn.style.display = (webBio() && !nativeBio()) ? "inline-block" : "none";
   $("#admWxBox").innerHTML = SETTINGS.wechatQR ? `<img src="${SETTINGS.wechatQR}" alt="微信收款码">` : '<span class="qm-empty">—</span>';
   $("#admAliBox").innerHTML = SETTINGS.alipayQR ? `<img src="${SETTINGS.alipayQR}" alt="支付宝收款码">` : '<span class="qm-empty">—</span>';
 
