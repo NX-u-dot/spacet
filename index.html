@@ -364,10 +364,27 @@
         <button class="btn-line" id="btnExport">导出</button>
       </div>
       <div class="field">
-        <label>导入（粘贴导出的数据，可用于网页和 APP 之间同步）</label>
-        <textarea id="importText" rows="4" placeholder='{"settings": …, "entries": …}'></textarea>
+        <label>导入（粘贴导出的数据）</label>
+        <textarea id="importText" rows="3" placeholder='{"settings": …, "entries": …}'></textarea>
       </div>
       <button class="btn-line" id="btnImport">导入</button>
+
+      <div style="border-top:1px solid var(--line);margin:18px 0 14px"></div>
+      <label style="font-size:12px;color:var(--fg3);display:block;margin-bottom:8px">同步到线上（GitHub 一键发布）</label>
+      <div class="adm-row" style="margin-bottom:10px">
+        <div class="field"><label>用户名</label><input type="text" id="ghUser"></div>
+        <div class="field"><label>仓库</label><input type="text" id="ghRepo"></div>
+        <div class="field" style="max-width:90px"><label>分支</label><input type="text" id="ghBranch"></div>
+      </div>
+      <div class="field">
+        <label>发布令牌（token，只保存在本设备，不会公开）</label>
+        <input type="password" id="ghToken" placeholder="github_pat_…" autocomplete="off">
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="btn-line" id="saveGh">保存</button>
+        <button class="btn" id="btnPublish" style="padding:9px 22px;font-size:13px">发布到线上</button>
+      </div>
+      <p id="pubStatus" style="font-size:12px;color:var(--fg3);margin-top:8px"></p>
     </div>
   </section>
 
@@ -519,6 +536,7 @@ const W4 = svgURL(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480"
 const W5 = svgURL(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480"><rect width="640" height="480" fill="#111"/><g stroke="#2e2e2e" stroke-width="1"><path d="M0 80 H640 M0 160 H640 M0 240 H640 M0 320 H640 M0 400 H640"/></g><g fill="#ededed"><circle cx="140" cy="130" r="26"/><circle cx="220" cy="200" r="40"/><circle cx="120" cy="300" r="34"/><circle cx="330" cy="120" r="18"/><circle cx="420" cy="240" r="52"/><circle cx="530" cy="150" r="22"/><circle cx="500" cy="360" r="38"/><circle cx="300" cy="380" r="24"/></g></svg>`);
 
 /* 数据 */
+/*__DATA_START__*/
 let SETTINGS = {
   pass: "space2026",
   adminPass: "admin2026",
@@ -543,6 +561,34 @@ let COMMENTS = {
   e1: [ { name:"阿鹿", text:"读到最后一句突然安静了。", date:"11-21" } ],
   e3: [ { name:"阿鹿", text:"第二帧的褶子太好看了。", date:"11-02" } ]
 };
+/*__DATA_END__*/
+
+/* ═════════ 本机持久化：修改保存在这台设备上，杀后台/刷新都不丢 ═════════ */
+const LS_KEY = "spacet_data_v1";
+const GH_KEY = "spacet_gh_v1";
+
+function loadLocal(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){
+      const d = JSON.parse(raw);
+      if(d.settings) Object.assign(SETTINGS, d.settings);
+      if(Array.isArray(d.entries) && d.entries.length) ENTRIES = d.entries;
+      if(d.comments) COMMENTS = d.comments;
+    }
+  }catch(e){}
+}
+function saveLocal(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify({ settings: SETTINGS, entries: ENTRIES, comments: COMMENTS })); }
+  catch(e){}
+}
+
+let GH = { user: "NX-u-dot", repo: "spacet", branch: "main", token: "" };
+try{
+  const g = localStorage.getItem(GH_KEY);
+  if(g) GH = Object.assign(GH, JSON.parse(g));
+}catch(e){}
+loadLocal();
 
 let activeFilter = "all";
 let currentEntry = null;
@@ -644,6 +690,7 @@ $("#cmtForm").addEventListener("submit", e => {
   const date = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   (COMMENTS[currentEntry.id] = COMMENTS[currentEntry.id] || []).push({ name, text, date });
   $("#cmtText").value = "";
+  saveLocal();
   renderComments(currentEntry.id);
 });
 
@@ -736,6 +783,7 @@ $("#savePassBtn").addEventListener("click", () => {
   const a = $("#admAdminPass").value.trim();
   if(p.length < 4 || a.length < 4){ toast("口令至少 4 位"); return; }
   SETTINGS.pass = p; SETTINGS.adminPass = a;
+  saveLocal();
   toast("已保存");
 });
 
@@ -747,15 +795,16 @@ function readImg(file, cb){
 }
 $("#admWxFile").addEventListener("change", e => {
   const f = e.target.files[0]; if(!f) return;
-  readImg(f, data => { SETTINGS.wechatQR = data; renderAdmin(); toast("已更新"); });
+  readImg(f, data => { SETTINGS.wechatQR = data; saveLocal(); renderAdmin(); toast("已更新"); });
 });
 $("#admAliFile").addEventListener("change", e => {
   const f = e.target.files[0]; if(!f) return;
-  readImg(f, data => { SETTINGS.alipayQR = data; renderAdmin(); toast("已更新"); });
+  readImg(f, data => { SETTINGS.alipayQR = data; saveLocal(); renderAdmin(); toast("已更新"); });
 });
 $("#savePayBtn").addEventListener("click", () => {
   SETTINGS.wechatId = $("#admWechatId").value.trim();
   SETTINGS.buyNote = $("#admBuyNote").value.trim();
+  saveLocal();
   toast("已保存");
 });
 
@@ -765,6 +814,10 @@ function renderAdmin(){
   $("#admAdminPass").value = SETTINGS.adminPass;
   $("#admWechatId").value = SETTINGS.wechatId;
   $("#admBuyNote").value = SETTINGS.buyNote;
+  $("#ghUser").value = GH.user;
+  $("#ghRepo").value = GH.repo;
+  $("#ghBranch").value = GH.branch;
+  $("#ghToken").value = GH.token;
   $("#admWxBox").innerHTML = SETTINGS.wechatQR ? `<img src="${SETTINGS.wechatQR}" alt="微信收款码">` : '<span class="qm-empty">—</span>';
   $("#admAliBox").innerHTML = SETTINGS.alipayQR ? `<img src="${SETTINGS.alipayQR}" alt="支付宝收款码">` : '<span class="qm-empty">—</span>';
 
@@ -788,6 +841,7 @@ function renderAdmin(){
     if(!en) return;
     if(!confirm("删除《" + en.title + "》？")) return;
     ENTRIES = ENTRIES.filter(x => x.id !== en.id);
+    saveLocal();
     renderAdmin(); renderList(); toast("已删除");
   }));
 }
@@ -859,6 +913,7 @@ $("#editSave").addEventListener("click", () => {
     ENTRIES.unshift({ id: "e" + Date.now(), date, ...base });
   }
   $("#editModal").hidden = true;
+  saveLocal();
   renderAdmin(); renderList(); toast("已保存");
 });
 
@@ -906,6 +961,7 @@ $("#btnImport").addEventListener("click", () => {
       images: []
     }));
   }
+  saveLocal();
   renderAdmin(); renderFilters(); renderList();
   toast("已导入（作品图片需重新上传）");
 });
@@ -916,6 +972,60 @@ $("#copyExport").addEventListener("click", () => {
   t.removeAttribute("readonly"); t.select();
   try{ document.execCommand("copy"); toast("已复制"); } catch(e){ toast("请手动复制"); }
   t.setAttribute("readonly", "");
+});
+
+/* ═════════ 一键发布到线上（GitHub） ═════════ */
+function pubStatus(msg){ const el = $("#pubStatus"); if(el) el.textContent = msg; }
+
+$("#saveGh").addEventListener("click", () => {
+  GH.user = $("#ghUser").value.trim() || GH.user;
+  GH.repo = $("#ghRepo").value.trim() || GH.repo;
+  GH.branch = $("#ghBranch").value.trim() || "main";
+  GH.token = $("#ghToken").value.trim();
+  try{ localStorage.setItem(GH_KEY, JSON.stringify(GH)); }catch(e){}
+  toast("已保存在本设备");
+});
+
+function toBase64(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for(let i = 0; i < bytes.length; i += 0x8000){
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
+}
+
+$("#btnPublish").addEventListener("click", async () => {
+  if(!GH.token){ pubStatus("先填发布令牌并保存"); return; }
+  pubStatus("读取当前页面…");
+  try{
+    const res = await fetch(location.href.split("?")[0] + "?t=" + Date.now(), { cache: "no-store" });
+    if(!res.ok) throw new Error("读取页面失败：需要联网，并且要在在线版页面里发布");
+    let html = await res.text();
+    const START = "/*__DATA_START__*/", END = "/*__DATA_END__*/";
+    const s = html.indexOf(START), e2 = html.indexOf(END);
+    if(s < 0 || e2 < 0) throw new Error("页面里找不到数据区，无法发布");
+    const ser = o => JSON.stringify(o).replace(/<\//g, "<\\/").split("\u2028").join("\\u2028").split("\u2029").join("\\u2029");
+    const dataSrc = "\nlet SETTINGS = " + ser(SETTINGS) + ";\nlet ENTRIES = " + ser(ENTRIES) + ";\nlet COMMENTS = " + ser(COMMENTS) + ";\n";
+    html = html.slice(0, s + START.length) + dataSrc + html.slice(e2);
+    pubStatus("上传到 GitHub…");
+    const api = "https://api.github.com/repos/" + GH.user + "/" + GH.repo + "/contents/index.html";
+    const hdr = { "Authorization": "Bearer " + GH.token, "Accept": "application/vnd.github+json" };
+    const metaRes = await fetch(api + "?ref=" + encodeURIComponent(GH.branch), { headers: hdr, cache: "no-store" });
+    const meta = await metaRes.json();
+    if(!metaRes.ok) throw new Error(meta.message || "读取仓库信息失败，检查 token 权限");
+    const putRes = await fetch(api, {
+      method: "PUT",
+      headers: Object.assign({ "Content-Type": "application/json" }, hdr),
+      body: JSON.stringify({ message: "spaceT 内容更新", content: toBase64(html), sha: meta.sha, branch: GH.branch })
+    });
+    const pj = await putRes.json();
+    if(!putRes.ok) throw new Error(pj.message || "上传失败");
+    pubStatus("已发布 ✓ 约 1 分钟后网页和所有设备同步生效");
+    toast("已发布");
+  }catch(err){
+    pubStatus("发布失败：" + (err && err.message ? err.message : "未知错误"));
+  }
 });
 
 document.addEventListener("keydown", e => {
