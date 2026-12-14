@@ -406,6 +406,20 @@
   .adm-menu-row:active{ background:#FAFAFC; }
   .adm-menu-row .chev{ color:var(--fg3); font-size:17px; }
 
+  .name-link{ text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1.5px; cursor:pointer; }
+  .ava-btn{ width:26px; height:26px; border-radius:50%; border:none; background:var(--seg); cursor:pointer; overflow:hidden; padding:0; font-size:12px; font-weight:700; color:var(--fg2); display:grid; place-items:center; }
+  .ava-btn img{ width:100%; height:100%; object-fit:cover; }
+  .tag-banner{ display:flex; align-items:center; justify-content:space-between; background:var(--seg); border-radius:12px; padding:8px 14px; font-size:13px; color:var(--fg2); margin-top:12px; }
+  .tag-banner .mini-btn{ padding:3px 10px; font-size:11.5px; }
+  .profile{ text-align:center; padding:26px 6px 90px; max-width:520px; margin:0 auto; }
+  .prof-avatar{ width:88px; height:88px; border-radius:50%; margin:0 auto 14px; background:var(--seg); display:grid; place-items:center; font-size:34px; font-weight:700; overflow:hidden; color:var(--fg2); }
+  .prof-avatar img{ width:100%; height:100%; object-fit:cover; }
+  .prof-name{ font-size:24px; font-weight:700; letter-spacing:-.01em; }
+  .prof-tag{ color:var(--fg2); font-size:14px; margin-top:4px; }
+  .prof-stats{ display:flex; justify-content:center; gap:26px; margin:18px 0 14px; font-size:12px; color:var(--fg2); }
+  .prof-stats b{ color:var(--fg); font-size:17px; display:block; font-weight:700; }
+  .prof-bio{ text-align:left; font-size:15px; line-height:2; color:var(--fg); background:var(--card2); border-radius:14px; padding:16px 18px; white-space:pre-wrap; margin-top:6px; }
+
   /* ── toast ── */
   .toast{
     position:fixed; left:50%; bottom:34px; transform:translateX(-50%) translateY(8px);
@@ -472,6 +486,7 @@
   <div class="wrap tb-inner">
     <button class="brand" id="brandBtn">spaceT</button>
     <nav class="tb-links">
+      <button class="ava-btn" id="avaBtn" aria-label="店主介绍">店</button>
       <button class="mini-ico" id="themeBtn" aria-label="主题">◐</button>
       <button class="mini-ico" id="langBtn" aria-label="语言">文</button>
       <span class="clock" id="clock"></span>
@@ -490,6 +505,7 @@
       <div class="hh-title" id="hhTitle">spaceT</div>
     </div>
     <div class="seg" id="seg"></div>
+    <div class="tag-banner" id="tagBanner" hidden></div>
     <div class="cards" id="entryList"></div>
   </section>
 
@@ -515,6 +531,19 @@
         <input type="text" id="cmtText" placeholder="说点什么" maxlength="200">
         <button type="submit">发送</button>
       </form>
+    </div>
+  </section>
+
+  <!-- 店主主页 -->
+  <section id="view-profile" hidden>
+    <button class="back" id="profBack">‹ 返回</button>
+    <div class="profile">
+      <div class="prof-avatar" id="profAvatar"></div>
+      <div class="prof-name" id="profName"></div>
+      <div class="prof-tag" id="profTagline"></div>
+      <div class="prof-stats" id="profStats"></div>
+      <div class="prof-bio" id="profBio"></div>
+      <button class="btn" id="profChat" style="margin-top:20px">私聊店主</button>
     </div>
   </section>
 
@@ -623,6 +652,16 @@
         <button class="btn-line" id="btnNewEntry" style="padding:7px 16px;font-size:12.5px">新增</button>
       </div>
       <div id="admList"></div>
+    </div>
+
+    <div class="adm-sec" data-sec="me">
+      <h4>我的介绍（访客点你的名字或头像会看到这页）</h4>
+      <div class="field"><label>显示名</label><input type="text" id="meName" placeholder="例如：宁熹"></div>
+      <div class="field"><label>一句话</label><input type="text" id="meTagline" placeholder="例如：在小房间里做衣服的人"></div>
+      <div class="field"><label>介绍</label><textarea id="meBio" rows="4"></textarea></div>
+      <div class="field"><label>头像</label><input type="file" id="meAvatarFile" accept="image/*"><div id="meAvatarBox" style="margin-top:8px"></div></div>
+      <button class="btn-line" id="saveMe">保存</button>
+      <p style="font-size:11.5px;color:var(--fg3);margin-top:8px">保存后建议点「数据 → 发布到线上」，访客才能看到。</p>
     </div>
 
     <div class="adm-sec" data-sec="look">
@@ -885,6 +924,10 @@ if(SETTINGS.bankName == null) SETTINGS.bankName = "";
 if(SETTINGS.paypal == null) SETTINGS.paypal = "";
 if(SETTINGS.payOther == null) SETTINGS.payOther = "";
 if(!Array.isArray(SETTINGS.tagPool)) SETTINGS.tagPool = [];
+if(SETTINGS.profileName == null) SETTINGS.profileName = "";
+if(SETTINGS.tagline == null) SETTINGS.tagline = "";
+if(SETTINGS.bio == null) SETTINGS.bio = "";
+if(SETTINGS.avatar == null) SETTINGS.avatar = null;
 ENTRIES.forEach(e => {
   if(e.stock === undefined) e.stock = null;
   if(e.secret === undefined) e.secret = false;
@@ -948,6 +991,7 @@ try{
 loadLocal();
 
 let activeFilter = "all";
+let activeTag = "";
 let currentEntry = null;
 let editingId = null;
 let editImgs = [];
@@ -1197,7 +1241,8 @@ function renderHomeHeader(){
   const wd = ["周日","周一","周二","周三","周四","周五","周六"][d.getDay()];
   $("#hhDate").textContent = (d.getMonth() + 1) + "月" + d.getDate() + "日 · " + wd;
   const n = myName();
-  $("#hhTitle").textContent = n ? (greeting() + "，" + n) : "spaceT";
+  if(n){ $("#hhTitle").innerHTML = esc(greeting()) + '，<span class="name-link">' + esc(n) + "</span>"; }
+  else { $("#hhTitle").textContent = "spaceT"; }
 }
 
 function renderSeg(){
@@ -1227,12 +1272,24 @@ function sortedEntries(){
 }
 function tagsHTML(tags){
   if(!tags || !tags.length) return "";
-  return tags.map(t => '<span class="tagchip">' + esc(t) + "</span>").join("");
+  return tags.map(t => '<span class="tagchip" data-tag="' + esc(t) + '" style="cursor:pointer">' + esc(t) + "</span>").join("");
 }
 function kindLabel(k){ return k === "article" ? "文章" : k === "work" ? "作品" : "日记"; }
 
 function renderList(){
-  const list = visibleEntries().filter(en => activeFilter === "all" || en.kind === activeFilter);
+  const banner = $("#tagBanner");
+  if(banner){
+    if(activeTag){
+      banner.hidden = false;
+      banner.innerHTML = "<span>标签 · " + esc(activeTag) + '</span><button class="mini-btn" id="tagClear">清除</button>';
+      const tb = $("#tagClear");
+      if(tb) tb.addEventListener("click", () => { activeTag = ""; renderList(); });
+    } else { banner.hidden = true; }
+  }
+  const list = visibleEntries().filter(en =>
+    (activeFilter === "all" || en.kind === activeFilter) &&
+    (!activeTag || (en.tags || []).indexOf(activeTag) >= 0)
+  );
   const box = $("#entryList");
   box.innerHTML = "";
   if(list.length === 0){ box.innerHTML = '<p class="empty-note">这里还是空的。</p>'; return; }
@@ -1247,7 +1304,11 @@ function renderList(){
       '<div class="c-top"><span class="c-title">' + esc(en.title) + '</span>' +
       '<span class="c-side">' + (en.price > 0 ? money(en.price) : "") + '</span></div>' +
       '<div class="c-meta">' + pin + sold + secret + tagsHTML(en.tags) + '<span style="margin-left:0">' + esc(meta) + '</span></div>';
-    b.addEventListener("click", () => openEntry(en.id));
+    b.addEventListener("click", ev => {
+      const tg = ev.target.closest && ev.target.closest("[data-tag]");
+      if(tg){ openTag(tg.dataset.tag); return; }
+      openEntry(en.id);
+    });
     box.appendChild(b);
   });
 }
@@ -1293,6 +1354,7 @@ function openEntry(id){
   $("#artTags").innerHTML = tagsHTML(en.tags) + (en.pinned ? '<span class="tagchip pinchip">置顶</span>' : "") +
     ((en.stock === 0) ? '<span class="tagchip soldchip">已售罄</span>' : "") +
     ((en.kind === "diary" && en.secret) ? '<span class="tagchip secretchip">私密</span>' : "");
+  $("#artTags").querySelectorAll("[data-tag]").forEach(el => el.addEventListener("click", () => openTag(el.dataset.tag)));
   $("#artMeta").textContent = (en.datetime || en.date || "") + (en.city ? " · " + en.city : "") + " · " + kindLabel(en.kind);
   const box = $("#artContent");
   let html = videoHTML(en) + filesHTML(en);
@@ -1420,7 +1482,7 @@ $("#cmtForm").addEventListener("submit", async e => {
 
 /* ═════════ 视图切换 ═════════ */
 function show(view){
-  ["home","entry","admin"].forEach(v => { $("#view-" + v).hidden = (v !== view); });
+  ["home","entry","admin","profile"].forEach(v => { $("#view-" + v).hidden = (v !== view); });
   const el = $("#view-" + view);
   if(el){ el.classList.remove("view-in"); void el.offsetWidth; el.classList.add("view-in"); }
   $("#dlbar").hidden = (view !== "entry") || !(currentEntry && currentEntry.price > 0);
@@ -1437,6 +1499,7 @@ const ADM_SECTIONS = [
   ["orders","订单与对话"],
   ["sync","同步服务"],
   ["content","内容"],
+  ["me","我的介绍"],
   ["look","外观"],
   ["data","数据"]
 ];
@@ -1690,11 +1753,11 @@ $("#chatFile").addEventListener("change", async e => {
   }
 });
 
-function compressImage(file, cb){
+function compressImage(file, cb, maxSize){
   const img = new Image();
   const url = URL.createObjectURL(file);
   img.onload = () => {
-    const max = 1000;
+    const max = maxSize || 1000;
     let w = img.width, h = img.height;
     const s = Math.min(1, max / Math.max(w, h));
     w = Math.round(w * s); h = Math.round(h * s);
@@ -1967,6 +2030,13 @@ function renderAdmin(){
   $("#admPaypal").value = SETTINGS.paypal || "";
   $("#admPayOther").value = SETTINGS.payOther || "";
   $("#admBuyNote").value = SETTINGS.buyNote;
+  $("#meName").value = SETTINGS.profileName || "";
+  $("#meTagline").value = SETTINGS.tagline || "";
+  $("#meBio").value = SETTINGS.bio || "";
+  $("#meAvatarBox").innerHTML = SETTINGS.avatar
+    ? '<img src="' + SETTINGS.avatar + '" style="width:64px;height:64px;border-radius:50%;object-fit:cover">'
+    : '<span style="font-size:12px;color:var(--fg3)">未上传</span>';
+  renderAvatarChip();
   $("#admSyncUrl").value = SETTINGS.syncUrl || "";
   $("#admSyncKey").value = SETTINGS.syncKey || "";
   $("#ghUser").value = GH.user;
@@ -2178,6 +2248,8 @@ $("#btnExport").addEventListener("click", () => {
       adminPass: SETTINGS.adminPass,
       wechatId: SETTINGS.wechatId, buyNote: SETTINGS.buyNote,
       syncUrl: SETTINGS.syncUrl,
+      profileName: SETTINGS.profileName, tagline: SETTINGS.tagline, bio: SETTINGS.bio,
+      hasAvatar: !!SETTINGS.avatar,
       hasWechatQR: !!SETTINGS.wechatQR, hasAlipayQR: !!SETTINGS.alipayQR
     },
     entries: ENTRIES.map(en => ({
@@ -2199,7 +2271,7 @@ $("#btnImport").addEventListener("click", () => {
   if(!data || typeof data !== "object"){ toast("数据格式不对"); return; }
   if(data.settings && typeof data.settings === "object"){
     const s = data.settings;
-    ["adminPass","wechatId","buyNote","syncUrl","bankCard","bankHolder","bankName","paypal","payOther"].forEach(k => {
+    ["adminPass","wechatId","buyNote","syncUrl","bankCard","bankHolder","bankName","paypal","payOther","profileName","tagline","bio"].forEach(k => {
       if(typeof s[k] === "string") SETTINGS[k] = s[k];
     });
   }
@@ -2316,6 +2388,7 @@ window.appBack = function(){
       if(!$("#admPanel").hidden){ closeAdmSec(); return true; }
       show("home"); return true;
     }
+    if(!$("#view-profile").hidden){ show("home"); return true; }
     if(!$("#view-entry").hidden){ show("home"); return true; }
     return false;
   }catch(e){ return false; }
@@ -2564,6 +2637,65 @@ function isSticker(s){
   catch(e){ return false; }
 }
 
+/* ═════════ 店主主页 & 标签页 ═════════ */
+function openTag(t){
+  activeTag = t; activeFilter = "all";
+  show("home"); renderSeg(); renderList();
+}
+function renderAvatarChip(){
+  const btn = $("#avaBtn");
+  if(!btn) return;
+  if(SETTINGS.avatar){ btn.innerHTML = '<img src="' + SETTINGS.avatar + '" alt="">'; }
+  else { btn.textContent = (SETTINGS.profileName || "店").slice(0, 1); }
+}
+function renderProfile(){
+  const name = SETTINGS.profileName || "店主";
+  $("#profAvatar").innerHTML = SETTINGS.avatar ? ('<img src="' + SETTINGS.avatar + '" alt="">') : esc(name.slice(0, 1));
+  $("#profName").textContent = name;
+  $("#profTagline").textContent = SETTINGS.tagline || "";
+  $("#profTagline").hidden = !SETTINGS.tagline;
+  const arts = ENTRIES.filter(x => x.kind === "article").length;
+  const works = ENTRIES.filter(x => x.kind === "work").length;
+  const diaries = ENTRIES.filter(x => x.kind === "diary" && !x.secret).length;
+  $("#profStats").innerHTML =
+    "<span><b>" + arts + "</b>文章</span>" +
+    "<span><b>" + works + "</b>作品</span>" +
+    "<span><b>" + diaries + "</b>日记</span>";
+  $("#profBio").textContent = SETTINGS.bio || "";
+  $("#profBio").hidden = !SETTINGS.bio;
+}
+function openProfile(){
+  renderProfile();
+  show("profile");
+}
+$("#profBack").addEventListener("click", () => show("home"));
+$("#profChat").addEventListener("click", () => { openThread(false); });
+$("#avaBtn").addEventListener("click", openProfile);
+document.addEventListener("click", function(e){
+  const nl = e.target.closest && e.target.closest(".name-link");
+  if(nl){ openProfile(); }
+});
+$("#saveMe").addEventListener("click", function(){
+  SETTINGS.profileName = $("#meName").value.trim();
+  SETTINGS.tagline = $("#meTagline").value.trim();
+  SETTINGS.bio = $("#meBio").value.trim();
+  saveLocal();
+  renderAvatarChip(); renderProfile();
+  toast("已保存");
+});
+$("#meAvatarFile").addEventListener("change", function(e){
+  const f = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if(!f) return;
+  compressImage(f, function(data){
+    if(!data){ toast("图片读取失败"); return; }
+    SETTINGS.avatar = data;
+    saveLocal();
+    renderAvatarChip(); renderAdmin();
+    toast("头像已更新");
+  }, 240);
+});
+
 /* 内容翻译（整页用 Google 翻译打开） */
 $("#translateBtn").addEventListener("click", function(){
   const tl = LANG === "zh" ? "en" : LANG;
@@ -2581,6 +2713,7 @@ tickClock();
 applyLook();
 buildEmojiPop();
 renderLookSegs();
+renderAvatarChip();
 renderAdmMenu();
 renderSeg();
 renderList();
