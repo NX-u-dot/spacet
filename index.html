@@ -13,8 +13,23 @@
     --seg:#F2F2F7;
     --bg:#FFFFFF;
     --blue:#0A84FF;
+    --card:#FFFFFF;
+    --card2:#FAFAFC;
+    --bar:rgba(255,255,255,.88);
+    --bubble:#E9E9EB;
     --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
   }
+  body[data-theme="morning"]{
+    --bg:#FBF7EF; --card:#FFFDF8; --card2:#F6F0E4; --seg:#F3ECDE; --line:#EAE1D0;
+    --fg:#2C2519; --fg2:#7B6F5B; --fg3:#B4A88F; --bar:rgba(251,247,239,.9); --bubble:#F1E8D8;
+  }
+  body[data-theme="night"]{
+    --bg:#0F1013; --card:#191A1E; --card2:#141519; --seg:#222329; --line:#2B2C32;
+    --fg:#E9E9EC; --fg2:#9A9BA2; --fg3:#5F6067; --bar:rgba(15,16,19,.9); --bubble:#26272D; --blue:#4C9FFF;
+  }
+  body[data-font="sans"]{ font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif; }
+  body[data-font="song"]{ font-family:"Songti SC","SimSun","STSong",serif; }
+  body[data-font="kai"]{ font-family:"Kaiti SC","KaiTi","STKaiti",serif; }
   *{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   [hidden]{ display:none !important; }
   html{ scroll-behavior:smooth; }
@@ -58,7 +73,7 @@
   /* ── 顶栏 ── */
   .topbar{
     position:sticky; top:0; z-index:40;
-    background:rgba(255,255,255,.86); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    background:var(--bar); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
     border-bottom:1px solid var(--line);
   }
   .tb-inner{ display:flex; align-items:center; justify-content:space-between; height:52px; }
@@ -80,14 +95,14 @@
     padding:7px 0; font-size:13.5px; font-weight:500; color:var(--fg2); cursor:pointer;
   }
   .seg button.active{
-    background:#fff; color:var(--fg); font-weight:600;
+    background:var(--card); color:var(--fg); font-weight:600;
     box-shadow:0 1px 4px rgba(0,0,0,.08), 0 0 1px rgba(0,0,0,.04);
   }
 
   .feed{ padding:16px 0 90px; }
   .cards{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
   .card{
-    text-align:left; width:100%; background:#fff;
+    text-align:left; width:100%; background:var(--card);
     border:1px solid var(--line); border-radius:16px;
     padding:16px 18px; cursor:pointer;
     transition:transform .15s ease, box-shadow .2s ease;
@@ -181,7 +196,7 @@
   /* ── 下单条 ── */
   .dlbar{
     position:fixed; left:0; right:0; bottom:0; z-index:45;
-    background:rgba(255,255,255,.92); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    background:var(--bar); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
     border-top:1px solid var(--line); padding:10px 0 calc(10px + env(safe-area-inset-bottom));
   }
   .dl-inner{ display:flex; align-items:center; justify-content:space-between; gap:14px; }
@@ -193,7 +208,7 @@
   }
   .btn[disabled]{ background:#D1D1D6; cursor:not-allowed; }
   .btn-line{
-    background:#fff; color:var(--fg); border:1px solid var(--line);
+    background:var(--card); color:var(--fg); border:1px solid var(--line);
     border-radius:12px; padding:10px 20px; font-size:13.5px; font-weight:500; cursor:pointer;
   }
   .btn-line:hover{ background:var(--seg); }
@@ -207,7 +222,7 @@
   #authModal{ z-index:120; }
   .mbox{
     width:min(480px,94vw); max-height:90vh; overflow-y:auto;
-    background:#fff; border-radius:18px; padding:26px;
+    background:var(--card); border-radius:18px; padding:26px;
     position:relative; box-shadow:0 24px 64px rgba(0,0,0,.18);
   }
   .mbox h3{ font-size:18px; font-weight:700; margin-bottom:4px; padding-right:26px; letter-spacing:-.01em; }
@@ -246,18 +261,19 @@
   .thread-box{
     width:min(560px,96vw); height:min(660px,88vh);
     display:flex; flex-direction:column; padding:0; overflow:hidden;
+    position:relative;
   }
   .thread-head{
     display:flex; justify-content:space-between; align-items:center;
     padding:14px 18px; border-bottom:1px solid var(--line); flex:none;
   }
   .thread-head h3{ font-size:16px; margin:0; padding:0; }
-  .thread-body{ flex:1; overflow-y:auto; padding:14px 16px; background:#FAFAFC; }
+  .thread-body{ flex:1; overflow-y:auto; padding:14px 16px; background:var(--card2); }
   .tmsg{ margin-bottom:12px; max-width:86%; }
   .tmsg .tmeta{ font-size:10.5px; color:var(--fg3); margin-bottom:3px; }
   .tmsg .bubble{
     padding:9px 13px; font-size:14px; line-height:1.6;
-    background:#E9E9EB; border-radius:16px; border-bottom-left-radius:5px;
+    background:var(--bubble); border-radius:16px; border-bottom-left-radius:5px;
     white-space:pre-wrap; word-break:break-word;
   }
   .tmsg.mine{ margin-left:auto; }
@@ -265,7 +281,7 @@
   .tmsg.mine .bubble{ background:var(--fg); color:#fff; border-bottom-left-radius:16px; border-bottom-right-radius:5px; }
   .tmsg img.chat-img{ max-width:100%; max-height:220px; border-radius:12px; display:block; cursor:zoom-in; background:#fff; }
   .tmsg a.chat-file{ display:block; font-size:13.5px; color:inherit; text-decoration:underline; word-break:break-all; }
-  .ocard{ border:1px solid var(--line); background:#fff; border-radius:14px; padding:13px 15px; font-size:13.5px; max-width:100%; }
+  .ocard{ border:1px solid var(--line); background:var(--card); border-radius:14px; padding:13px 15px; font-size:13.5px; max-width:100%; }
   .ocard .oc-title{ font-weight:700; margin-bottom:4px; }
   .ocard .oc-line{ color:var(--fg2); font-size:12.5px; }
   .ocard .oc-status{ display:inline-block; font-size:11px; background:var(--seg); border-radius:6px; padding:1px 9px; margin-top:8px; }
@@ -276,7 +292,7 @@
   .qr-mini2 img{ width:130px; height:130px; object-fit:contain; border-radius:10px; border:1px solid var(--line); background:#fff; cursor:zoom-in; }
   .thread-input{
     flex:none; border-top:1px solid var(--line); padding:9px 12px;
-    display:flex; gap:8px; align-items:flex-end; background:#fff;
+    display:flex; gap:8px; align-items:flex-end; background:var(--card);
   }
   .thread-input textarea{
     flex:1; border:none; background:var(--seg); border-radius:11px;
@@ -296,7 +312,7 @@
 
   /* ── 管理 ── */
   .adm-title{ font-size:28px; font-weight:700; letter-spacing:-.02em; margin:4px 0 18px; }
-  .adm-sec{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin-bottom:14px; }
+  .adm-sec{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin-bottom:14px; }
   .adm-sec h4{ font-size:14px; font-weight:700; margin-bottom:13px; letter-spacing:-.01em; }
   .field{ margin-bottom:12px; }
   .field label{ display:block; font-size:12px; color:var(--fg3); margin-bottom:5px; }
@@ -368,10 +384,22 @@
   .attach-list .ai button{ background:none; border:none; color:var(--fg3); font-size:12px; cursor:pointer; }
 
   .clock{ font-size:13.5px; color:var(--fg2); font-variant-numeric:tabular-nums; letter-spacing:.03em; }
-  .adm-menu{ background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .mini-ico{ background:none; border:none; color:var(--fg2); font-size:15px; cursor:pointer; padding:2px 5px; border-radius:7px; }
+  .mini-ico:hover{ background:var(--seg); }
+  .tmsg .bubble.sticker{ background:none !important; border:none; color:inherit; font-size:34px; line-height:1.25; padding:2px 0; }
+  .emoji-pop{
+    position:absolute; left:10px; right:10px; bottom:64px;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    box-shadow:0 14px 40px rgba(0,0,0,.16);
+    padding:10px; display:grid; grid-template-columns:repeat(8,1fr); gap:2px;
+    z-index:5; max-height:190px; overflow-y:auto;
+  }
+  .emoji-pop button{ background:none; border:none; font-size:22px; padding:4px 0; cursor:pointer; border-radius:8px; }
+  .emoji-pop button:hover{ background:var(--seg); }
+  .adm-menu{ background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
   .adm-menu-row{
     display:flex; align-items:center; justify-content:space-between; width:100%;
-    background:#fff; border:none; border-top:1px solid var(--line);
+    background:var(--card); border:none; border-top:1px solid var(--line);
     padding:15px 18px; font-size:15.5px; cursor:pointer; text-align:left;
   }
   .adm-menu-row:first-child{ border-top:none; }
@@ -444,6 +472,8 @@
   <div class="wrap tb-inner">
     <button class="brand" id="brandBtn">spaceT</button>
     <nav class="tb-links">
+      <button class="mini-ico" id="themeBtn" aria-label="主题">◐</button>
+      <button class="mini-ico" id="langBtn" aria-label="语言">文</button>
       <span class="clock" id="clock"></span>
       <a href="javascript:void(0)" id="navCheckin">打卡</a>
       <a href="javascript:void(0)" id="navAdmin">管理</a>
@@ -473,6 +503,7 @@
     <div class="toolbar">
       <button class="like-btn" id="likeBtn"><span class="hrt">♡</span><span id="likeCount">0</span></button>
       <button class="chat-link" id="chatBtnEntry">私聊店主</button>
+      <button class="chat-link" id="translateBtn">译</button>
     </div>
     <div id="artContent"></div>
 
@@ -594,6 +625,14 @@
       <div id="admList"></div>
     </div>
 
+    <div class="adm-sec" data-sec="look">
+      <h4>外观与语言</h4>
+      <div class="field"><label>主题</label><div class="seg" id="themeSeg" style="max-width:340px"></div></div>
+      <div class="field"><label>字体</label><div class="seg" id="fontSeg" style="max-width:420px"></div></div>
+      <div class="field"><label>界面语言（只换界面，不翻译内容）</label><div class="seg" id="langSeg" style="max-width:480px"></div></div>
+      <p style="font-size:11.5px;color:var(--fg3)">语言默认跟随手机系统；这里手动改只影响这台设备。</p>
+    </div>
+
     <div class="adm-sec" data-sec="data">
       <h4>数据</h4>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
@@ -669,7 +708,9 @@
       <button class="close-x" id="threadClose" style="position:static" aria-label="关闭">✕</button>
     </div>
     <div class="thread-body" id="threadBody"></div>
+    <div class="emoji-pop" id="emojiPop" hidden></div>
     <div class="thread-input">
+      <button class="attach" id="emojiBtn" aria-label="表情">☺</button>
       <button class="attach" id="chatAttach" aria-label="发送文件">＋</button>
       <textarea id="chatText" placeholder="说点什么"></textarea>
       <button class="sendbtn" id="chatSend">发送</button>
@@ -1396,6 +1437,7 @@ const ADM_SECTIONS = [
   ["orders","订单与对话"],
   ["sync","同步服务"],
   ["content","内容"],
+  ["look","外观"],
   ["data","数据"]
 ];
 function renderAdmMenu(){
@@ -1576,7 +1618,10 @@ function msgHTML(m){
     inner += "</div>";
   }
   else if(m.kind === "cancel"){ inner = '<div class="ocard"><div class="oc-title">订单已取消</div></div>'; }
-  else { inner = '<div class="bubble">' + esc(m.body || "") + "</div>"; }
+  else {
+    const st = isSticker(m.body);
+    inner = '<div class="bubble' + (st ? " sticker" : "") + '">' + esc(m.body || "") + "</div>";
+  }
   return '<div class="tmsg' + (mine ? " mine" : "") + '"><div class="tmeta">' + esc(m.name || "") + " · " + esc(meta) + "</div>" + inner + "</div>";
 }
 
@@ -2290,6 +2335,242 @@ document.addEventListener("keydown", e => {
   }
 });
 
+/* ═════════ 外观：主题 / 字体 / 语言 ═════════ */
+const LOOK_KEY = "spacet_look_v1";
+function detectLang(){
+  const nav = (navigator.language || "zh").toLowerCase();
+  if(nav.indexOf("de") === 0) return "de";
+  if(nav.indexOf("ja") === 0) return "ja";
+  if(nav.indexOf("zh") === 0) return "zh";
+  if(nav.indexOf("en") === 0) return "en";
+  return "en";
+}
+let LOOK = { theme: "noon", font: "system", lang: "auto" };
+try{ const l = localStorage.getItem(LOOK_KEY); if(l) LOOK = Object.assign(LOOK, JSON.parse(l)); }catch(e){}
+let LANG = LOOK.lang === "auto" ? detectLang() : LOOK.lang;
+
+const TR = {
+  "打卡": ["Check-in","Check-in","チェックイン"],
+  "管理": ["Admin","Verwaltung","管理"],
+  "这是一间私人的房间。留下邮箱，点邮件里的链接进来。": ["This is a private room. Leave your email and open the link we send.","Dies ist ein privater Raum. Gib deine E-Mail ein und öffne den Link.","ここはプライベートな部屋です。メールアドレスを入力し、届いたリンクを開いてください。"],
+  "你的邮箱": ["Your email","Deine E-Mail","メールアドレス"],
+  "发送": ["Send","Senden","送信"],
+  "留下你的名字——一部手机一个名字，留言和聊天都会用它。": ["Leave your name — one name per phone, used for comments and chat.","Hinterlasse deinen Namen — ein Name pro Handy, für Kommentare und Chat.","名前を入力してください — 1台に1つの名前。コメントとチャットで使われます。"],
+  "你的名字": ["Your name","Dein Name","名前"],
+  "进入": ["Enter","Eintreten","入る"],
+  "是房主？": ["Owner?","Besitzer?","オーナーですか？"],
+  "管理员入口": ["Admin entry","Admin-Zugang","管理者入口"],
+  "邮箱格式不对": ["Invalid email","Ungültige E-Mail","メール形式が正しくありません"],
+  "发送中…": ["Sending…","Senden…","送信中…"],
+  "登录服务还没配置，请联系房主。": ["Login service not configured.","Anmeldedienst nicht eingerichtet.","ログインサービスが未設定です。"],
+  "网络不通，稍后再试": ["Network error, try later","Netzwerkfehler, später erneut","ネットワークエラー。後でもう一度"],
+  "验证邮件已发出：打开邮件、点里面的链接，就会回到房间。没收到的话看看垃圾箱。": ["Email sent: open it and tap the link to come back. Check spam if missing.","E-Mail gesendet: Öffne sie und tippe auf den Link. Sonst Spam prüfen.","メールを送信しました。リンクを開くと戻れます。届かなければ迷惑メールを確認。"],
+  "早上好": ["Good morning","Guten Morgen","おはよう"],
+  "下午好": ["Good afternoon","Guten Tag","こんにちは"],
+  "晚上好": ["Good evening","Guten Abend","こんばんは"],
+  "夜深了": ["Late night","Späte Nacht","夜ふかし"],
+  "全部": ["All","Alle","すべて"],
+  "文章": ["Articles","Artikel","文章"],
+  "作品": ["Works","Werke","作品"],
+  "日记": ["Diary","Tagebuch","日記"],
+  "这里还是空的。": ["Nothing here yet.","Noch nichts hier.","まだ何もありません。"],
+  "置顶": ["Pinned","Angepinnt","ピン留め"],
+  "私密": ["Private","Privat","非公開"],
+  "已售罄": ["Sold out","Ausverkauft","売り切れ"],
+  "‹ 返回": ["‹ Back","‹ Zurück","‹ 戻る"],
+  "‹ 管理": ["‹ Admin","‹ Verwaltung","‹ 管理"],
+  "私聊店主": ["Message owner","Nachricht an Besitzer","オーナーにDM"],
+  "译": ["Translate","Übersetzen","翻訳"],
+  "留言": ["Comments","Kommentare","コメント"],
+  "说点什么": ["Say something","Schreib etwas","何か書く"],
+  "请先留下名字": ["Leave your name first","Zuerst Namen angeben","先に名前を入力"],
+  "还没有留言，写第一条吧。": ["No comments yet. Write the first one.","Noch keine Kommentare. Schreib den ersten.","まだコメントなし。最初の一人に。"],
+  "读取中…": ["Loading…","Laden…","読み込み中…"],
+  "读取失败": ["Failed to load","Laden fehlgeschlagen","読み込み失敗"],
+  "下单": ["Order","Bestellen","注文"],
+  "数量": ["Quantity","Menge","数量"],
+  "联系方式（微信号或手机号）": ["Contact (WeChat or phone)","Kontakt (WeChat oder Telefon)","連絡先（WeChatまたは電話）"],
+  "备注": ["Note","Notiz","メモ"],
+  "合计": ["Total","Summe","合計"],
+  "提交订单": ["Place order","Bestellung abschicken","注文する"],
+  "私聊": ["Chat","Chat","チャット"],
+  "复制": ["Copy","Kopieren","コピー"],
+  "已复制": ["Copied","Kopiert","コピーしました"],
+  "请手动复制": ["Copy manually","Bitte manuell kopieren","手動でコピーしてください"],
+  "消息还在路上，稍等片刻再刷新。": ["Messages on the way, refresh shortly.","Nachrichten unterwegs, gleich aktualisieren.","メッセージ転送中。少し待って更新。"],
+  "站内私聊还没开通。": ["Chat is not enabled yet.","Chat noch nicht aktiviert.","チャットは未開通です。"],
+  "还没有消息。打个招呼吧。": ["No messages yet. Say hi.","Noch keine Nachrichten. Sag Hallo.","まだメッセージなし。こんにちは！"],
+  "发送失败，检查网络或同步设置": ["Send failed. Check network/settings","Senden fehlgeschlagen. Netzwerk prüfen","送信失敗。ネットワーク確認"],
+  "等待店主确认": ["Waiting for owner","Warte auf Besitzer","オーナー確認待ち"],
+  "已确认 · 待付款": ["Confirmed · pending payment","Bestätigt · Zahlung offen","確認済み・支払い待ち"],
+  "已取消": ["Cancelled","Storniert","キャンセル済み"],
+  "确认订单并发送收款信息": ["Confirm & send payment info","Bestätigen & Zahlung senden","確認して支払い情報を送る"],
+  "取消": ["Cancel","Abbrechen","キャンセル"],
+  "订单已确认 · 请付款": ["Order confirmed · please pay","Bestellung bestätigt · bitte zahlen","注文確認済み・お支払いください"],
+  "按下面任一方式付款，付完把凭证发在这扇窗口里。": ["Pay by any method below, then send the receipt here.","Zahle mit einer Methode unten und sende den Beleg hier.","下記の方法で支払い、控えをここに送ってください。"],
+  "户名": ["Account name","Kontoinhaber","口座名義"],
+  "卡号": ["Card no.","Kartennummer","カード番号"],
+  "复制卡号": ["Copy number","Nummer kopieren","番号をコピー"],
+  "外币付款按当日汇率折算，金额拿不准就在这里问。": ["FX converted at the daily rate; ask here if unsure.","Fremdwährung zum Tageskurs; frag hier bei Unsicherheit.","外貨は当日レート換算。不明ならここで質問を。"],
+  "订单已取消": ["Order cancelled","Bestellung storniert","注文キャンセル"],
+  "需要发超大文件？走隐藏通道": ["Huge files? Hidden channel","Riesige Dateien? Geheimkanal","大容量ファイルは裏口へ"],
+  "你好，": ["Hi, ","Hallo, ","こんにちは、"],
+  "还没有记录": ["No records yet","Noch keine Einträge","記録なし"],
+  "今天": ["Today","Heute","今日"],
+  "打卡只记录在本设备": ["Check-ins are stored on this device only","Check-ins nur auf diesem Gerät","チェックインはこの端末のみ"],
+  "管理员口令": ["Admin password","Admin-Passwort","管理者パスワード"],
+  "保存": ["Save","Speichern","保存"],
+  "收款": ["Payments","Zahlungen","支払い"],
+  "微信": ["WeChat","WeChat","WeChat"],
+  "支付宝": ["Alipay","Alipay","Alipay"],
+  "银行卡号（确认订单后才给对方看）": ["Bank card (after confirming)","Bankkarte (nach Bestätigung)","銀行カード（確認後）"],
+  "开户行": ["Bank","Bank","銀行"],
+  "其他付款方式（速汇金、境外汇款信息等）": ["Other payment methods","Andere Zahlungsmethoden","その他の支払い方法"],
+  "交易说明": ["Payment notes","Zahlungshinweise","取引メモ"],
+  "订单与对话": ["Orders & chats","Bestellungen & Chats","注文とチャット"],
+  "刷新": ["Refresh","Aktualisieren","更新"],
+  "同步服务": ["Sync service","Sync-Dienst","同期サービス"],
+  "内容": ["Content","Inhalte","コンテンツ"],
+  "外观": ["Appearance","Aussehen","外観"],
+  "数据": ["Data","Daten","データ"],
+  "新增": ["New","Neu","新規"],
+  "导出": ["Export","Exportieren","エクスポート"],
+  "导入": ["Import","Importieren","インポート"],
+  "外观与语言": ["Appearance & language","Aussehen & Sprache","外観と言語"],
+  "主题": ["Theme","Design","テーマ"],
+  "字体": ["Font","Schrift","フォント"],
+  "界面语言（只换界面，不翻译内容）": ["Interface language (UI only)","Sprache der Oberfläche (nur UI)","表示言語（UIのみ）"],
+  "晨间": ["Morning","Morgen","朝"],
+  "午间": ["Noon","Mittag","昼"],
+  "深夜": ["Night","Nacht","夜"],
+  "系统": ["System","System","システム"],
+  "黑体": ["Sans","Sans","ゴシック"],
+  "宋体": ["Serif","Serif","明朝"],
+  "楷体": ["Kai","Kai","楷書"],
+  "跟随系统": ["Auto","Automatisch","自動"],
+  "管理员": ["Admin","Admin","管理者"],
+  "输入管理员口令": ["Enter admin password","Admin-Passwort eingeben","管理者パスワードを入力"],
+  "本设备免输口令（下次直接进入）": ["Trust this device (skip password)","Gerät merken (kein Passwort)","この端末を記憶（パスワード省略）"],
+  "指纹 / 面容解锁": ["Unlock with fingerprint / face","Mit Fingerabdruck / Gesicht","指紋 / Face ID で解錠"],
+  "取消置顶": ["Unpin","Loslösen","ピン解除"],
+  "编辑": ["Edit","Bearbeiten","編集"],
+  "删除": ["Delete","Löschen","削除"],
+  "标题": ["Title","Titel","タイトル"],
+  "类型": ["Type","Typ","種類"],
+  "价格（元，留空 = 不标价）": ["Price (CNY, empty = none)","Preis (CNY, leer = keiner)","価格（元、空欄=なし）"],
+  "库存（留空 = 不限量）": ["Stock (empty = unlimited)","Bestand (leer = unbegrenzt)","在庫（空欄=無制限）"],
+  "发布时间": ["Published at","Veröffentlicht","公開日時"],
+  "城市": ["City","Stadt","都市"],
+  "置顶这条": ["Pin this","Dies anpinnen","これをピン留め"],
+  "正文（空行分段）": ["Text (blank line = paragraph)","Text (Leerzeile = Absatz)","本文（空行で段落）"],
+  "图片": ["Images","Bilder","画像"],
+  "附件（任意格式：PDF、ZIP、音频……）": ["Attachments (any format)","Anhänge (beliebiges Format)","添付ファイル（任意形式）"],
+  "文件说明（交易后你发给买家的内容）": ["File note (what buyer receives)","Datei-Notiz (für Käufer)","ファイル説明（購入者に送る内容）"],
+  "日记可见范围": ["Diary visibility","Tagebuch-Sichtbarkeit","日記の公開範囲"],
+  "公开（访客可见）": ["Public (visible)","Öffentlich","公開"],
+  "私密（只有我能看）": ["Private (only me)","Privat (nur ich)","非公開（自分のみ）"],
+  "发布到线上": ["Publish online","Online veröffentlichen","オンライン公開"],
+  "测试连接": ["Test connection","Verbindung testen","接続テスト"]
+};
+const I18N = { en: {}, de: {}, ja: {} };
+Object.keys(TR).forEach(function(k){ I18N.en[k] = TR[k][0]; I18N.de[k] = TR[k][1]; I18N.ja[k] = TR[k][2]; });
+
+function applyI18n(root){
+  if(LANG === "zh") return;
+  const dict = I18N[LANG];
+  if(!dict) return;
+  const walker = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function(nd){
+    const p = nd.parentNode;
+    if(!p || (p.closest && p.closest("script,style,textarea"))) return;
+    const raw = nd.nodeValue;
+    const k = raw.trim();
+    if(k && dict[k]) nd.nodeValue = raw.replace(k, dict[k]);
+  });
+  (root || document).querySelectorAll("input[placeholder],textarea[placeholder]").forEach(function(el){
+    const k = el.getAttribute("placeholder");
+    if(k && dict[k]) el.placeholder = dict[k];
+  });
+}
+function applyLook(){
+  document.body.dataset.theme = LOOK.theme;
+  document.body.dataset.font = LOOK.font;
+  LANG = LOOK.lang === "auto" ? detectLang() : LOOK.lang;
+  document.documentElement.lang = LANG === "zh" ? "zh-CN" : LANG;
+  const lb = $("#langBtn");
+  if(lb) lb.textContent = LANG === "zh" ? "文" : LANG.toUpperCase();
+  applyI18n(document.body);
+}
+function saveLook(){ try{ localStorage.setItem(LOOK_KEY, JSON.stringify(LOOK)); }catch(e){} }
+
+const THEMES = [["morning","晨间"],["noon","午间"],["night","深夜"]];
+const FONTS = [["system","系统"],["sans","黑体"],["song","宋体"],["kai","楷体"]];
+const LANGS = [["auto","跟随系统"],["zh","中文"],["en","English"],["de","Deutsch"],["ja","日本語"]];
+function buildSeg(sel, items, current, onPick){
+  const box = $(sel); if(!box) return; box.innerHTML = "";
+  items.forEach(function(it){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = it[1];
+    if(it[0] === current) b.className = "active";
+    b.addEventListener("click", function(){ onPick(it[0]); });
+    box.appendChild(b);
+  });
+}
+function renderLookSegs(){
+  buildSeg("#themeSeg", THEMES, LOOK.theme, function(k){ LOOK.theme = k; saveLook(); applyLook(); renderLookSegs(); });
+  buildSeg("#fontSeg", FONTS, LOOK.font, function(k){ LOOK.font = k; saveLook(); applyLook(); renderLookSegs(); });
+  buildSeg("#langSeg", LANGS, LOOK.lang, function(k){ LOOK.lang = k; saveLook(); applyLook(); renderLookSegs(); });
+}
+$("#themeBtn").addEventListener("click", function(){
+  const order = THEMES.map(function(t){ return t[0]; });
+  LOOK.theme = order[(order.indexOf(LOOK.theme) + 1) % order.length];
+  saveLook(); applyLook(); renderLookSegs();
+});
+$("#langBtn").addEventListener("click", function(){
+  const order = ["zh","en","de","ja"];
+  const cur = LANG;
+  LOOK.lang = order[(order.indexOf(cur) + 1) % order.length];
+  saveLook(); applyLook(); renderLookSegs();
+});
+
+let i18nTimer = null;
+try{
+  new MutationObserver(function(){
+    if(LANG === "zh") return;
+    clearTimeout(i18nTimer);
+    i18nTimer = setTimeout(function(){ applyI18n(document.body); }, 60);
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+}catch(e){}
+
+/* 表情包 */
+const EMOJIS = "😀 😄 😁 😆 🥹 😊 😇 🙂 😉 😍 🥰 😘 😜 🤪 😎 🤓 🧐 🤔 🤗 🤭 🫢 😴 😪 🥱 😌 😮 😲 🥺 😢 😭 😤 😡 🤯 😱 🤫 🫠 💀 👻 🙈 🙉 🙊 💖 💔 💯 🔥 ✨ 🎉 🎂 🌸 🍃 🌙 ☀️ ⭐ 🌈 🍎 ☕ 🍰 📷 ✂️ 🎀 🧵 👜 🎨 📖 ✍️".split(" ");
+function buildEmojiPop(){
+  const box = $("#emojiPop"); if(!box) return;
+  box.innerHTML = "";
+  EMOJIS.forEach(function(e){
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = e;
+    b.addEventListener("click", function(){ const ta = $("#chatText"); ta.value += e; ta.focus(); });
+    box.appendChild(b);
+  });
+}
+$("#emojiBtn").addEventListener("click", function(){ $("#emojiPop").hidden = !$("#emojiPop").hidden; });
+
+function isSticker(s){
+  try{ return /^[\p{Extended_Pictographic}\uFE0F\u200D\s]+$/u.test(String(s || "")) && String(s || "").trim().length > 0; }
+  catch(e){ return false; }
+}
+
+/* 内容翻译（整页用 Google 翻译打开） */
+$("#translateBtn").addEventListener("click", function(){
+  const tl = LANG === "zh" ? "en" : LANG;
+  const u = encodeURIComponent(location.href.split("#")[0]);
+  window.open("https://translate.google.com/translate?sl=auto&tl=" + tl + "&u=" + u, "_blank");
+});
+
 /* ═════════ 初始化 ═════════ */
 function tickClock(){
   const d = new Date();
@@ -2297,6 +2578,9 @@ function tickClock(){
 }
 setInterval(tickClock, 20000);
 tickClock();
+applyLook();
+buildEmojiPop();
+renderLookSegs();
 renderAdmMenu();
 renderSeg();
 renderList();
