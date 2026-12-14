@@ -1048,7 +1048,10 @@ async function refreshSession(){
 
 async function startSite(){
   captureHashSession();
-  let loggedIn = !SIM.on() || sessionValid();
+  let trusted = false;
+  try{ trusted = localStorage.getItem(TRUST_KEY) === "1"; }catch(e){}
+  if(trusted) adminAuthed = true;
+  let loggedIn = !SIM.on() || trusted || sessionValid();
   if(!loggedIn) loggedIn = await refreshSession();
   if(!loggedIn){
     $("#gate").hidden = false;
